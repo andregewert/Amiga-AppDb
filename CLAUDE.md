@@ -1,0 +1,59 @@
+# AppDb – Hinweise für Claude
+
+Datenbank der installierten Programme für AmigaOS 3.2: ein Commodity, das `.desktop`-Dateien aus
+`SYS:S/Applications` liest und die fertige Liste an andere Programme gibt. Dazu `AppDbEditor`
+(ReAction), `AppRun` und `AppScan` (Shell). Cross-kompiliert mit bebbos amiga-gcc. Überblick in `README.de.md`.
+
+Gemeinsame Regeln aller Amiga-Projekte kommen aus dem Submodule `amiga-devkit`:
+
+@amiga-devkit/docs/Amiga-Regeln.md
+
+Regeln für Dokumentationskommentare (Doxygen, `make docs`):
+
+@amiga-devkit/docs/Dokumentation.md
+
+Vor Änderungen am Editor `amiga-devkit/docs/ReAction-Styleguide.md` lesen.
+
+## Aufbau
+
+| Datei | Inhalt |
+|---|---|
+| `include/` | öffentliche Schnittstelle: `applist.h` (Daten, portabel), `appdb.h` (Funktionen und Protokoll), `appdb_rexx.h` (Befehle des ARexx-Ports, nur Beschreibung und Portname) |
+| `client/appdb_client.c` | Client-Modul zum Einbinden in andere Programme; `client/example/AppList.c` ist das Beispiel dazu |
+| `docs/DesktopEntries.md` | Beschreibung des Formats der Desktop-Dateien (englisch), unabhängig von AppDb. Ändert sich der Parser oder die Art des Starts, auch hier |
+| `common/locale.c/.h` | Kataloge, `S()`; je Programm einmal übersetzt (`CATALOG_NAME`, eigenes `messages.h`). BenchBar hat eine eigene Kopie, Fehler darin in beiden beheben |
+| `src/desktop.c/.h` | portabel: Parser der Desktop-Dateien, `Exec` → AmigaDOS-Befehlszeile |
+| `src/packlist.c/.h` | portabel: Liste sortieren und in einen Speicherblock packen |
+| `src/scan.c`, `launch.c`, `main.c` | Verzeichnis lesen, Programme starten (eigener Prozess), Commodity |
+| `src/rexx.c/.h` | ARexx-Port `APPDB` |
+| `src/quick.c/.h` | Schnellstart ändern (`appdb_quick()`): schreibt die Plätze in die Desktop-Dateien |
+| `src/deskfile.c/.h` | portabel: einzelne Schlüssel einer Desktop-Datei ändern, alles andere darin bleibt |
+| `src/deskio.c/.h` | Desktop-Datei als Text lesen und sicher schreiben |
+| `src/deskprog.c/.h` | Programme, für die Desktop-Dateien entstehen: Art der Datei, vorhandener Eintrag, neuer Dateiname, Schreiben, Schublade (Editor, AppRun und AppScan) |
+| `src/progscan.c/.h` | Suche nach bekannten Programmen für AppScan und den Editor (Reihenfolge und Listen im Header) |
+| `src/known.c/.h` | portabel: Zeilen der Liste `KnownPrograms` (Format im Header); der Host-Test prüft auch die mitgelieferte Liste |
+| `editor/` | `AppDbEditor`: `entries.c` (Liste der Dateien), `editwin.c` (Dialog), `search.c` (Suche nach Programmen), `drops.c` (abgelegte Icons), `ui.c` (Gadgets), `main.c` (Hauptfenster) |
+| `shell/main.c`, `lookup.c/.h` | `AppRun`: Programme auflisten und starten, Einträge anlegen und löschen (`REGISTER`, `UNREGISTER`, ohne AppDb); Suche nach Name und Kategorie (portabel) |
+| `appscan/main.c`, `KnownPrograms` | `AppScan`: trägt gefundene Programme ein; mitgelieferte Liste |
+| `examples/*.desktop` | Standardumfang: Programme von AmigaOS 3.2 mit eigenem Icon und Fenster, ohne Commodities. `make` kopiert sie nach `bin/Applications/` |
+| `test/*.c` | Host-Tests (ASan/UBSan) der portablen Module |
+
+## Regeln
+
+- **Schnittstelle (`include/`):** Übersetzte Programme müssen mit jedem späteren AppDb laufen. Felder und Befehle
+  nie entfernen, verschieben oder umdeuten, neue nur am Ende von `AppEntry`, `AppList`, `AppDbMessage` und
+  `enum AppDbCommand`; dabei `APPDB_VERSION` erhöhen und im Kommentar nennen, seit welcher Version es sie gibt.
+- Eine `AppList` wird nie geändert, nur durch eine neue ersetzt; Zähler der Benutzer im Block davor.
+- AppDb hängt von keinem anderen Projekt ab, nur vom Devkit. BenchBar benutzt davon nur `include/` und `client/`
+  und baut es mit eigenen Pfaden: `B`, `O` und `DEVKIT` müssen von außen setzbar bleiben.
+- `desktop.c`, `packlist.c`, `deskfile.c`, `known.c` und `lookup.c` bleiben reines ANSI-C ohne Amiga-Header.
+- Keine Intuition-Funktionen patchen (Entscheidung des Benutzers).
+- `UtilityBase` nie selbst definieren (Ausnahme von der Regel „Basen mit `= NULL`“): libnix multipliziert und
+  dividiert auf dem 68000 über die utility.library und öffnet sie im Startcode. Eine eigene Basis verdeckt
+  das, und das Programm stürzt bei der ersten Multiplikation ab.
+- Alles, was ein Programm sucht (andere Programme, Kataloge, Listen), zuerst in seiner eigenen Schublade suchen.
+- Kein sichtbarer Text fest im Code (Ausnahme: Beispiele): `catalogs/AppDb.cd`, `editor/catalogs/AppDbEditor.cd`,
+  `shell/catalogs/AppRun.cd`, `appscan/catalogs/AppScan.cd`, dazu die `.ct`-Dateien; `messages.h` wird erzeugt.
+  Die Kategorien (`MSG_CAT_...`) stehen im Editor in der Reihenfolge von `enum MainCategory`.
+- Namen, die der Anwender sieht, mit `natsort.h` aus dem Devkit sortieren.
+- Die READMEs bleiben kurz und in beiden Sprachen gleich aufgebaut.
