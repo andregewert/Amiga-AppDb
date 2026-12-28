@@ -41,7 +41,7 @@ catalogs_of = $(if $(filter src,$($(1)_DIR)),catalogs,$($(1)_DIR)/catalogs)
 CATALOGS := $(foreach p,$(PROGRAMS),$(foreach l,$(basename $(notdir $(wildcard $(call catalogs_of,$(p))/*.ct))),$(O)/Catalogs/$(l)/$(p).catalog))
 EXAMPLES := $(wildcard examples/*.desktop)
 
-all: charcheck namecheck $(addprefix $(O)/,$(PROGRAMS) KnownPrograms AppList Applications/AppDbEditor.desktop) \
+all: charcheck namecheck $(addprefix $(O)/,$(PROGRAMS) KnownPrograms AppList AppDb.guide Applications/AppDbEditor.desktop) \
      $(patsubst examples/%,$(O)/Applications/%,$(EXAMPLES)) $(CATALOGS)
 
 # is each program really the one its file is called?
@@ -127,8 +127,13 @@ $(eval $(call DOXYGEN_DOCS,docs-apprun,AppRun,0.1,shell,$(B)/docs-apprun))
 $(eval $(call DOXYGEN_DOCS,docs-appscan,AppScan,0.1,appscan,$(B)/docs-appscan))
 docs: docs-appdb docs-editor docs-apprun docs-appscan
 
+# manual for users, English and German (mkguide.py checks links and structure)
+$(O)/AppDb.guide: docs/guide/AppDb.en.md docs/guide/AppDb.de.md $(MKGUIDE)
+	@mkdir -p $(@D)
+	python3 $(MKGUIDE) $@ "0.1 (25.12.2026)" docs/guide/AppDb.en.md docs/guide/AppDb.de.md
+
 # the format of the desktop files, for developers
-guide: $(B)/DesktopEntries.guide
+guide: $(O)/AppDb.guide $(B)/DesktopEntries.guide
 $(B)/DesktopEntries.guide: docs/DesktopEntries.md $(MKGUIDE)
 	@mkdir -p $(@D)
 	python3 $(MKGUIDE) $@ "0.1 (25.12.2026)" docs/DesktopEntries.md

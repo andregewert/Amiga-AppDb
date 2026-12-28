@@ -40,7 +40,7 @@ AppRun PicoPaint
 AppRun REGISTER Work:Tools/MyTool CATEGORY Utility
 ```
 
-The first line shows which known programs are on `Work:`, the second enters them. The third starts a program, wherever it is installed. The last one adds a program that is not known.
+The first line shows which known programs are on `Work:`, the second enters them. The third starts a program, wherever it is installed. The last one adds a program that is not known. The [manual](docs/guide/AppDb.en.md) has everything else.
 
 [BenchBar](https://github.com/andregewert/Amiga-BenchBar), a taskbar with a start menu, shows what can be made of it.
 
@@ -100,7 +100,7 @@ Needs bebbo's amiga-gcc and the NDK 3.2 in `/opt/amiga`, and Python 3; Doxygen f
 git submodule update --init
 make          # bin/
 make check    # host tests
-make guide    # the format as AmigaGuide
+make guide    # manual and format as AmigaGuide
 make docs     # the sources as HTML
 ```
 

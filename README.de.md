@@ -2,9 +2,9 @@
 
 *[English version](README.md)*
 
-AppDb weiß, welche Programme auf deinem Amiga installiert sind, und sagt es jedem Programm, das danach fragt. Für AmigaOS 3.2.
+AppDb weiß, welche Programme auf Ihrem Amiga installiert sind, und sagt es jedem Programm, das danach fragt. Für AmigaOS 3.2.
 
-Jedes Dock, jedes Startmenü und jeder Starter auf dem Amiga hat seine eigene Liste von Programmen, und jede füllst du von Hand. Mit AppDb gibt es eine Liste für alle: eine Schublade mit einer kleinen Textdatei je Programm.
+Jedes Dock, jedes Startmenü und jeder Starter auf dem Amiga hat seine eigene Liste von Programmen, und jede füllen Sie von Hand. Mit AppDb gibt es eine Liste für alle: eine Schublade mit einer kleinen Textdatei je Programm.
 
 ```
 [Desktop Entry]
@@ -16,7 +16,7 @@ Exec=Work:Graphics/PicoPaint/PicoPaint
 Categories=Graphics;
 ```
 
-Speichere das als `SYS:S/Applications/PicoPaint.desktop`, und das Programm steht in jedem Menü, das AppDb benutzt, in der richtigen Kategorie und in der Sprache des Benutzers. Lösche die Datei, und es ist wieder weg.
+Speichern Sie das als `SYS:S/Applications/PicoPaint.desktop`, und das Programm steht in jedem Menü, das AppDb benutzt, in der richtigen Kategorie und in der Sprache des Benutzers. Löschen Sie die Datei, und es ist wieder weg.
 
 Das haben wir nicht erfunden: Es ist die [Desktop Entry Specification](https://specifications.freedesktop.org/desktop-entry/latest/) von freedesktop.org, die Linux-Desktops seit vielen Jahren benutzen, mit [einigen Abweichungen](docs/DesktopEntries.md) (englisch) für den Amiga.
 
@@ -40,13 +40,13 @@ AppRun PicoPaint
 AppRun REGISTER Work:Tools/MyTool CATEGORY Utility
 ```
 
-Die erste Zeile zeigt, welche bekannten Programme auf `Work:` liegen, die zweite trägt sie ein. Die dritte startet ein Programm, egal wo es installiert ist. Die letzte trägt ein Programm ein, das nicht bekannt ist.
+Die erste Zeile zeigt, welche bekannten Programme auf `Work:` liegen, die zweite trägt sie ein. Die dritte startet ein Programm, egal wo es installiert ist. Die letzte trägt ein Programm ein, das nicht bekannt ist. Alles Weitere steht im [Handbuch](docs/guide/AppDb.de.md).
 
 Was sich daraus machen lässt, zeigt [BenchBar](https://github.com/andregewert/Amiga-BenchBar), eine Taskleiste mit Startmenü.
 
 ## Für Autoren von Programmen
 
-Eine Datei, geschrieben von deinem Installer, und dein Programm erscheint in allen Menüs. Wem eine einzige Zeile lieber ist, für den legt AppRun die Datei an:
+Eine Datei, geschrieben von Ihrem Installer, und Ihr Programm erscheint in allen Menüs. Wem eine einzige Zeile lieber ist, für den legt AppRun die Datei an:
 
 ```
 AppRun REGISTER "Work:Graphics/PicoPaint/PicoPaint" CATEGORY Graphics
@@ -56,7 +56,7 @@ Das Format beschreibt [Desktop entries on AmigaOS](docs/DesktopEntries.md) (engl
 
 ## Für Autoren von Startern, Docks und Menüs
 
-Du schreibst die Oberfläche, AppDb erledigt den Rest: Dateien auswerten, übersetzen, sortieren, die Schublade überwachen und Programme starten, wie von der Workbench oder aus der Shell, auf Wunsch mit Dateien.
+Sie schreiben die Oberfläche, AppDb erledigt den Rest: Dateien auswerten, übersetzen, sortieren, die Schublade überwachen und Programme starten, wie von der Workbench oder aus der Shell, auf Wunsch mit Dateien.
 
 ```
 const AppList *apps = appdb_get(0);
@@ -72,7 +72,7 @@ appdb_launch("PicoPaint");
 ```
 
 - Eine C-Datei wird mit übersetzt, `client/appdb_client.c`; eine Library muss nicht installiert werden.
-- Alle Programme teilen sich eine Liste im Speicher. Sie ändert sich nie, während du sie benutzt; ein Signal meldet, wenn es eine neue gibt.
+- Alle Programme teilen sich eine Liste im Speicher. Die Liste ändert sich nie, während Ihr Programm sie benutzt; ein Signal meldet, wenn es eine neue gibt.
 - Heute übersetzte Programme laufen mit jedem späteren AppDb: Die Schnittstelle wächst nur.
 
 Skripte benutzen den ARexx-Port:
@@ -100,7 +100,7 @@ Braucht bebbos amiga-gcc und das NDK 3.2 unter `/opt/amiga` sowie Python 3; für
 git submodule update --init
 make          # bin/
 make check    # Host-Tests
-make guide    # das Format als AmigaGuide
+make guide    # Handbuch und Format als AmigaGuide
 make docs     # die Quellen als HTML
 ```
 

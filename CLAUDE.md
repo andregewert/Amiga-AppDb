@@ -20,6 +20,7 @@ Vor Änderungen am Editor `amiga-devkit/docs/ReAction-Styleguide.md` lesen.
 |---|---|
 | `include/` | öffentliche Schnittstelle: `applist.h` (Daten, portabel), `appdb.h` (Funktionen und Protokoll), `appdb_rexx.h` (Befehle des ARexx-Ports, nur Beschreibung und Portname) |
 | `client/appdb_client.c` | Client-Modul zum Einbinden in andere Programme; `client/example/AppList.c` ist das Beispiel dazu |
+| `docs/guide/AppDb.en.md`, `AppDb.de.md` | Handbuch für Anwender, `make` macht daraus `bin/AppDb.guide` mit Sprachwahl |
 | `docs/DesktopEntries.md` | Beschreibung des Formats der Desktop-Dateien (englisch), unabhängig von AppDb. Ändert sich der Parser oder die Art des Starts, auch hier |
 | `common/locale.c/.h` | Kataloge, `S()`; je Programm einmal übersetzt (`CATALOG_NAME`, eigenes `messages.h`). BenchBar hat eine eigene Kopie, Fehler darin in beiden beheben |
 | `src/desktop.c/.h` | portabel: Parser der Desktop-Dateien, `Exec` → AmigaDOS-Befehlszeile |
@@ -56,4 +57,6 @@ Vor Änderungen am Editor `amiga-devkit/docs/ReAction-Styleguide.md` lesen.
   `shell/catalogs/AppRun.cd`, `appscan/catalogs/AppScan.cd`, dazu die `.ct`-Dateien; `messages.h` wird erzeugt.
   Die Kategorien (`MSG_CAT_...`) stehen im Editor in der Reihenfolge von `enum MainCategory`.
 - Namen, die der Anwender sieht, mit `natsort.h` aus dem Devkit sortieren.
+- Für Anwender sichtbare Änderungen stehen im Handbuch, immer in beiden Sprachen und mit derselben Struktur (`make` prüft
+  Struktur und Verweise).
 - Die READMEs bleiben kurz und in beiden Sprachen gleich aufgebaut.
