@@ -65,7 +65,7 @@ AppRun MultiView
 
 ## AppDbEditor
 
-AppDbEditor zeigt alle Einträge als Baum der Kategorien. So kommt ein Programm dazu:
+AppDbEditor zeigt alle Einträge als Baum der Kategorien. In den Menüs heißt er „Programme“ und steht bei den Voreinstellungen. So kommt ein Programm dazu:
 
 - Ziehen Sie das Icon eines Programms von der Workbench auf das Fenster, oder wählen Sie „Hinzufügen...“.
 - Name und Kategorie angeben, fertig. Alle Programme, die AppDb benutzen, erfahren es sofort.

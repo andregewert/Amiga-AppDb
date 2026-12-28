@@ -48,6 +48,19 @@ LONG ui_ask(struct Window *win, LONG text, LONG gadgets, const char *a, const ch
 void ui_dos_error(struct Window *win, const char *file, LONG error);
 
 /**
+ * @brief Put a text together.
+ *
+ * SNPrintf() of utility.library would need AmigaOS 3.2.
+ *
+ * @param[out] buffer The text; what does not fit is left out.
+ * @param size Size of the buffer.
+ * @param text Number of the text, which may have two %s or %ld.
+ * @param a The first argument.
+ * @param b The second argument.
+ */
+void ui_format(char *buffer, LONG size, LONG text, LONG a, LONG b);
+
+/**
  * @brief Get an attribute of an object.
  * @param o The object.
  * @param attr The attribute.

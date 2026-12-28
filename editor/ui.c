@@ -38,6 +38,8 @@ struct Library *ChooserBase = NULL;         /**< chooser.gadget */
 struct Library *ListBrowserBase = NULL;     /**< listbrowser.gadget */
 struct Library *StringBase = NULL;          /**< string.gadget */
 struct Library *LabelBase = NULL;           /**< label.image */
+struct Library *SpaceBase = NULL;           /**< space.gadget */
+struct Library *GadToolsBase = NULL;        /**< gadtools.library, for the menu */
 
 /** What is opened besides intuition.library. */
 static const struct {
@@ -53,7 +55,9 @@ static const struct {
     { &ChooserBase,     "gadgets/chooser.gadget", 45 },     /* CHOOSER_LabelArray */
     { &ListBrowserBase, "gadgets/listbrowser.gadget", 44 },
     { &StringBase,      "gadgets/string.gadget", 44 },
-    { &LabelBase,       "images/label.image", 44 }
+    { &LabelBase,       "images/label.image", 44 },
+    { &SpaceBase,       "gadgets/space.gadget", 44 },
+    { &GadToolsBase,    "gadtools.library", 39 }
 };
 #define CLASS_COUNT (sizeof classes / sizeof *classes)  /**< their number */
 
@@ -101,6 +105,35 @@ void ui_dos_error(struct Window *win, const char *file, LONG error)
     reason[0] = 0;
     Fault(error, NULL, (STRPTR)reason, sizeof reason);
     ui_ask(win, MSG_ERR_FILE, MSG_REQ_OK, file, reason);
+}
+
+/** Where put_char() goes on. */
+struct Output {
+    char *next;             /**< place of the next character */
+    char *end;              /**< place that stays free for the NUL */
+};
+
+/**
+ * @brief Append a character, called by RawDoFmt().
+ * @param c The character.
+ * @param out Where it goes.
+ */
+static void put_char(register char c __asm("d0"), register struct Output *out __asm("a3"))
+{
+    if (out->next < out->end) *out->next++ = c;
+}
+
+void ui_format(char *buffer, LONG size, LONG text, LONG a, LONG b)
+{
+    struct Output out;
+    LONG args[2];
+
+    out.next = buffer;
+    out.end = buffer + size - 1;
+    args[0] = a;
+    args[1] = b;
+    RawDoFmt((STRPTR)S(text), args, (VOID (*)())put_char, &out);
+    *out.next = 0;
 }
 
 ULONG ui_get(Object *o, ULONG attr)

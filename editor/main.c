@@ -24,9 +24,11 @@
 #include <classes/window.h>
 #include <gadgets/layout.h>
 #include <gadgets/listbrowser.h>
+#include <libraries/gadtools.h>
 
 #include <proto/dos.h>
 #include <proto/exec.h>
+#include <proto/gadtools.h>
 #include <proto/intuition.h>
 #include <proto/layout.h>
 #include <proto/listbrowser.h>
@@ -35,6 +37,7 @@
 
 #include <string.h>
 
+#include "about.h"
 #include "deskfile.h"
 #include "desktop.h"
 #include "deskprog.h"
@@ -62,7 +65,8 @@ enum GadgetId {
     ID_EDIT,        /**< Edit */
     ID_DELETE,      /**< Delete */
     ID_SEARCH,      /**< Search for programs */
-    ID_CLOSE        /**< Close */
+    ID_CLOSE,       /**< Close, also Quit in the menu */
+    ID_ABOUT        /**< About, only in the menu */
 };
 
 /** The columns of the list. */
@@ -99,6 +103,8 @@ static struct Window *win;              /**< the window, while it is open */
 static Object *list;                    /**< the list */
 static Object *edit;                    /**< button Edit */
 static Object *del;                     /**< button Delete */
+static APTR visual;                     /**< GadTools' data about the screen, for the menu */
+static struct Menu *menu;               /**< the menu or NULL */
 
 /**
  * @brief Register the public port, or ask a running program to show itself.
@@ -506,6 +512,39 @@ static Object *build(void)
 }
 
 /**
+ * @brief Make the menu. Without memory there is none.
+ *
+ * With GadTools, because WINDOW_NewMenu of window.class needs AmigaOS 3.2.
+ *
+ * @param screen The screen of the window.
+ */
+static void make_menu(struct Screen *screen)
+{
+    struct NewMenu items[] = {
+        { NM_TITLE, (STRPTR)S(MSG_MENU_PROJECT), NULL, 0, 0, NULL },
+        { NM_ITEM, (STRPTR)S(MSG_MENU_ABOUT), (STRPTR)"?", 0, 0, (APTR)ID_ABOUT },
+        { NM_ITEM, NM_BARLABEL, NULL, 0, 0, NULL },
+        { NM_ITEM, (STRPTR)S(MSG_MENU_QUIT), (STRPTR)"Q", 0, 0, (APTR)ID_CLOSE },
+        { NM_END, NULL, NULL, 0, 0, NULL }
+    };
+
+    if (!(visual = GetVisualInfo(screen, TAG_DONE)) || !(menu = CreateMenus(items, TAG_DONE))) return;
+    if (!LayoutMenus(menu, visual, GTMN_NewLookMenus, TRUE, TAG_DONE)) {
+        FreeMenus(menu);
+        menu = NULL;
+    }
+}
+
+/** @brief Free the menu, after the window was closed and while its screen still exists. */
+static void free_menu(void)
+{
+    if (menu) FreeMenus(menu);
+    if (visual) FreeVisualInfo(visual);
+    menu = NULL;
+    visual = NULL;
+}
+
+/**
  * @brief Handle the waiting events of the window.
  * @return FALSE if the program shall end.
  */
@@ -531,6 +570,12 @@ static BOOL handle(void)
         case WMHI_GADGETUP:
             id = result & WMHI_GADGETMASK;
             break;
+        case WMHI_MENUPICK: {
+            struct MenuItem *item = menu ? ItemAddress(menu, result & WMHI_MENUMASK) : NULL;
+
+            if (item) id = (ULONG)GTMENUITEM_USERDATA(item);
+            break;
+        }
         }
         switch (id) {
         case ID_LIST:
@@ -544,6 +589,7 @@ static BOOL handle(void)
         case ID_EDIT: if (selected()) edit_file(selected(), NULL); break;
         case ID_DELETE: delete_file(); break;
         case ID_SEARCH: search(); break;
+        case ID_ABOUT: about_show(window, win, VERSION_TEXT); break;
         case ID_CLOSE: return FALSE;
         }
     }
@@ -567,9 +613,13 @@ static BOOL run(void)
         height = screen->RastPort.TxHeight * 16;
         if (width > screen->Width * 9 / 10) width = screen->Width * 9 / 10;
         if (height > screen->Height * 7 / 10) height = screen->Height * 7 / 10;
-        UnlockPubScreen(NULL, screen);
+        make_menu(screen);
     }
-    if (!(root = build())) return FALSE;
+    if (!(root = build())) {
+        free_menu();
+        if (screen) UnlockPubScreen(NULL, screen);
+        return FALSE;
+    }
     window = NewObject(WINDOW_GetClass(), NULL,
         WA_Title,           (ULONG)S(MSG_TITLE),
         WA_Activate,        TRUE,
@@ -579,12 +629,17 @@ static BOOL run(void)
         WA_SizeGadget,      TRUE,
         WA_InnerWidth,      width,
         WA_InnerHeight,     height,
-        WA_IDCMP,           IDCMP_VANILLAKEY,
+        WA_IDCMP,           IDCMP_VANILLAKEY | IDCMP_MENUPICK,
+        WA_NewLookMenus,    TRUE,
+        screen ? WA_PubScreen : TAG_IGNORE, (ULONG)screen,
+        menu ? WINDOW_MenuStrip : TAG_IGNORE, (ULONG)menu,
         WINDOW_Position,    WPOS_CENTERSCREEN,
         WINDOW_ParentGroup, (ULONG)root,
         TAG_DONE);
     if (!window) {
         DisposeObject(root);
+        free_menu();
+        if (screen) UnlockPubScreen(NULL, screen);
         return FALSE;
     }
     if ((win = (struct Window *)DoMethod(window, WM_OPEN))) {
@@ -608,6 +663,8 @@ static BOOL run(void)
         drops_remove(app);
     }
     DisposeObject(window);
+    free_menu();
+    if (screen) UnlockPubScreen(NULL, screen);
     if (!win) return FALSE;
     win = NULL;
     return TRUE;

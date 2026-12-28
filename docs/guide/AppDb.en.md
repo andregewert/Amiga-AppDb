@@ -65,7 +65,7 @@ AppRun MultiView
 
 ## AppDbEditor
 
-AppDbEditor shows all entries as a tree of categories. This is how to add a program:
+AppDbEditor shows all entries as a tree of categories. In the menus it is called "Applications" and is found among the settings. This is how to add a program:
 
 - Drag the icon of a program from the Workbench onto the window, or choose "Add...".
 - Enter a name and a category, done. All programs that use AppDb are told at once.

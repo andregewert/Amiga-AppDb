@@ -1,6 +1,7 @@
 [Desktop Entry]
 Type=Application
-Name=AppDbEditor
+Name=Applications
+Name[deutsch]=Programme
 Comment=Edit the entries of the start menu
 Comment[deutsch]=Einträge des Startmenüs bearbeiten
 Exec=SYS:Tools/AppDbEditor

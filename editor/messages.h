@@ -64,7 +64,14 @@
 #define MSG_NONE                     59
 #define MSG_MORE                     60
 #define MSG_ERR_LINE                 61
-#define MSG_COUNT                    62
+#define MSG_MENU_PROJECT             62
+#define MSG_MENU_ABOUT               63
+#define MSG_MENU_QUIT                64
+#define MSG_TITLE_ABOUT              65
+#define MSG_SUBTITLE                 66
+#define MSG_VERSION                  67
+#define MSG_LICENSE                  68
+#define MSG_COUNT                    69
 
 /* the built-in (English) strings, defined where DEFINE_STRINGS is set */
 #ifdef DEFINE_STRINGS
@@ -131,6 +138,13 @@ static const char *const msg_builtin[MSG_COUNT] = {
     "_None",
     "Another _drawer...",
     "%s:\nline %ld is faulty and is left out.",
+    "Project",
+    "About...",
+    "Quit",
+    "About AppDbEditor",
+    "Editor for the entries of AppDb",
+    "Version %s",
+    "Released under the MIT License",
 };
 #endif
 

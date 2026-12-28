@@ -187,3 +187,24 @@ _Weitere Schublade...
 ;
 MSG_ERR_LINE
 %s:\nZeile %ld ist fehlerhaft und wird ausgelassen.
+;
+MSG_MENU_PROJECT
+Projekt
+;
+MSG_MENU_ABOUT
+Über...
+;
+MSG_MENU_QUIT
+Beenden
+;
+MSG_TITLE_ABOUT
+Über AppDbEditor
+;
+MSG_SUBTITLE
+Bearbeitet die Einträge von AppDb
+;
+MSG_VERSION
+Version %s
+;
+MSG_LICENSE
+Veröffentlicht unter der MIT-Lizenz

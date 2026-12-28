@@ -203,3 +203,26 @@ Another _drawer...
 ; file, number of the line
 MSG_ERR_LINE (//)
 %s:\nline %ld is faulty and is left out.
+;
+; the menu
+MSG_MENU_PROJECT (//)
+Project
+;
+MSG_MENU_ABOUT (//)
+About...
+;
+MSG_MENU_QUIT (//)
+Quit
+;
+; the window About
+MSG_TITLE_ABOUT (//)
+About AppDbEditor
+;
+MSG_SUBTITLE (//)
+Editor for the entries of AppDb
+;
+MSG_VERSION (//)
+Version %s
+;
+MSG_LICENSE (//)
+Released under the MIT License

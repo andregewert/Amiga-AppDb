@@ -33,7 +33,7 @@ Vor Änderungen am Editor `amiga-devkit/docs/ReAction-Styleguide.md` lesen.
 | `src/deskprog.c/.h` | Programme, für die Desktop-Dateien entstehen: Art der Datei, vorhandener Eintrag, neuer Dateiname, Schreiben, Schublade (Editor, AppRun und AppScan) |
 | `src/progscan.c/.h` | Suche nach bekannten Programmen für AppScan und den Editor (Reihenfolge und Listen im Header) |
 | `src/known.c/.h` | portabel: Zeilen der Liste `KnownPrograms` (Format im Header); der Host-Test prüft auch die mitgelieferte Liste |
-| `editor/` | `AppDbEditor`: `entries.c` (Liste der Dateien), `editwin.c` (Dialog), `search.c` (Suche nach Programmen), `drops.c` (abgelegte Icons), `ui.c` (Gadgets), `main.c` (Hauptfenster) |
+| `editor/` | `AppDbEditor`: `entries.c` (Liste der Dateien), `editwin.c` (Dialog), `search.c` (Suche nach Programmen), `drops.c` (abgelegte Icons), `ui.c` (Gadgets), `about.c` (Über-Fenster, Zeichencode wie in BenchBarPrefs), `main.c` (Hauptfenster, Menü) |
 | `shell/main.c`, `lookup.c/.h` | `AppRun`: Programme auflisten und starten, Einträge anlegen und löschen (`REGISTER`, `UNREGISTER`, ohne AppDb); Suche nach Name und Kategorie (portabel) |
 | `appscan/main.c`, `KnownPrograms` | `AppScan`: trägt gefundene Programme ein; mitgelieferte Liste |
 | `examples/*.desktop` | Standardumfang: Programme von AmigaOS 3.2 mit eigenem Icon und Fenster, ohne Commodities. `make` kopiert sie nach `bin/Applications/` |
@@ -53,7 +53,7 @@ Vor Änderungen am Editor `amiga-devkit/docs/ReAction-Styleguide.md` lesen.
   und baut es mit eigenen Pfaden: `B`, `O` und `DEVKIT` müssen von außen setzbar bleiben.
 - `desktop.c`, `packlist.c`, `deskfile.c`, `known.c` und `lookup.c` bleiben reines ANSI-C ohne Amiga-Header.
 - AppDb soll auch mit AmigaOS 3.9 laufen (Entscheidung des Benutzers, nicht getestet; das wird auch so gesagt):
-  keine Funktionen oder Attribute benutzen, die neuer als V45 sind, etwa `SNPrintf()` (V47). Die Versionen stehen im NDK in den
+  keine Funktionen oder Attribute benutzen, die neuer als V45 sind, etwa `SNPrintf()` (stattdessen `ui_format()` im Editor) oder `WINDOW_NewMenu` (beide V47). Die Versionen stehen im NDK in den
   Dateien `SFD/*.sfd` (`==version`) und in den Headern. 3.5 und 3.1 werden nicht unterstützt. Unter 3.1 wäre ClassAct, der
   Vorläufer von ReAction, für den Editor denkbar; dafür müssten die Unterschiede sehr genau geprüft werden.
 - Keine Intuition-Funktionen patchen (Entscheidung des Benutzers).
