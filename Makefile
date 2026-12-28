@@ -94,7 +94,7 @@ $(O)/AppList: client/example/AppList.c client/appdb_client.c $(wildcard include/
 	$(STRIP) -o $@ $(B)/AppList.debug
 
 # Amiga sources and texts must be ISO-8859-1 (amiga-devkit/make/charcheck.mk)
-LATIN1  := $(wildcard */*.[ch] client/example/* catalogs/* */catalogs/* examples/* editor/*.desktop) appscan/KnownPrograms LICENSE Makefile
+LATIN1  := $(wildcard */*.[ch] client/example/* catalogs/* */catalogs/* examples/* editor/*.desktop) package/* appscan/KnownPrograms LICENSE Makefile
 include $(DEVKIT)/make/charcheck.mk
 
 # host tests of the portable modules; DESKTOPS are more desktop files to check
@@ -133,12 +133,24 @@ $(O)/AppDb.guide: docs/guide/AppDb.en.md docs/guide/AppDb.de.md $(MKGUIDE)
 	python3 $(MKGUIDE) $@ "0.1 (25.12.2026)" docs/guide/AppDb.en.md docs/guide/AppDb.de.md
 
 # the format of the desktop files, for developers
-guide: $(O)/AppDb.guide $(B)/DesktopEntries.guide
+# and the reference of the interface from its comments; the headers are together in
+# one drawer of the archive, so their paths are left out
+$(eval $(call DOXYGEN_GUIDE,guide-api,AppDb-API,0.1 (25.12.2026),include/appdb.h include/applist.h include/appdb_rexx.h,$(B)/AppDb-API.guide))
+guide: guide-api $(O)/AppDb.guide $(B)/DesktopEntries.guide
+	@sed -i 's|include/||g' $(B)/AppDb-API.guide
 $(B)/DesktopEntries.guide: docs/DesktopEntries.md $(MKGUIDE)
 	@mkdir -p $(@D)
 	python3 $(MKGUIDE) $@ "0.1 (25.12.2026)" docs/DesktopEntries.md
 
-clean:
-	rm -rf $(B) $(O)
+# sample icons of every style (icons/<Style>/*.info) and icons/preview.png
+icons:
+	python3 tools/icons.py
 
-.PHONY: all namecheck check docs guide clean
+# Aminet archive dist/AppDb.lha and dist/AppDb.readme (tools/mkdist.py)
+dist: all guide
+	python3 tools/mkdist.py
+
+clean:
+	rm -rf $(B) $(O) dist
+
+.PHONY: all namecheck check docs guide icons dist clean

@@ -19,7 +19,7 @@ Vor Änderungen am Editor `amiga-devkit/docs/ReAction-Styleguide.md` lesen.
 | Datei | Inhalt |
 |---|---|
 | `include/` | öffentliche Schnittstelle: `applist.h` (Daten, portabel), `appdb.h` (Funktionen und Protokoll), `appdb_rexx.h` (Befehle des ARexx-Ports, nur Beschreibung und Portname) |
-| `client/appdb_client.c` | Client-Modul zum Einbinden in andere Programme; `client/example/AppList.c` ist das Beispiel dazu |
+| `client/appdb_client.c` | Client-Modul zum Einbinden in andere Programme; `client/example/AppList.c` ist das Beispiel dazu, `AppMenu.rexx` das für den ARexx-Port |
 | `docs/guide/AppDb.en.md`, `AppDb.de.md` | Handbuch für Anwender, `make` macht daraus `bin/AppDb.guide` mit Sprachwahl |
 | `docs/DesktopEntries.md` | Beschreibung des Formats der Desktop-Dateien (englisch), unabhängig von AppDb. Ändert sich der Parser oder die Art des Starts, auch hier |
 | `common/locale.c/.h` | Kataloge, `S()`; je Programm einmal übersetzt (`CATALOG_NAME`, eigenes `messages.h`). BenchBar hat eine eigene Kopie, Fehler darin in beiden beheben |
@@ -37,6 +37,8 @@ Vor Änderungen am Editor `amiga-devkit/docs/ReAction-Styleguide.md` lesen.
 | `shell/main.c`, `lookup.c/.h` | `AppRun`: Programme auflisten und starten, Einträge anlegen und löschen (`REGISTER`, `UNREGISTER`, ohne AppDb); Suche nach Name und Kategorie (portabel) |
 | `appscan/main.c`, `KnownPrograms` | `AppScan`: trägt gefundene Programme ein; mitgelieferte Liste |
 | `examples/*.desktop` | Standardumfang: Programme von AmigaOS 3.2 mit eigenem Icon und Fenster, ohne Commodities. `make` kopiert sie nach `bin/Applications/` |
+| `package/` | Aminet-Readme und Installer (ISO-8859-1), im Kopf von `Install` die Orte und warum es keine Wahl gibt; `Startup` ist das Projekt für `WBStartup` dazu |
+| `tools/icons.py`, `tools/mkdist.py` | Motive der Programm-Icons (`make icons`, dieselben in BenchBar), Aminet-Archiv (`make dist`) |
 | `test/*.c` | Host-Tests (ASan/UBSan) der portablen Module |
 
 ## Regeln
@@ -44,6 +46,8 @@ Vor Änderungen am Editor `amiga-devkit/docs/ReAction-Styleguide.md` lesen.
 - **Schnittstelle (`include/`):** Übersetzte Programme müssen mit jedem späteren AppDb laufen. Felder und Befehle
   nie entfernen, verschieben oder umdeuten, neue nur am Ende von `AppEntry`, `AppList`, `AppDbMessage` und
   `enum AppDbCommand`; dabei `APPDB_VERSION` erhöhen und im Kommentar nennen, seit welcher Version es sie gibt.
+- AppDb, AppRun und AppScan werden immer nach `C:` installiert, auch von anderen Paketen, und nie über eine neuere
+  Version: Programme suchen AppDb zuerst neben sich, mehrere Kopien würden durcheinandergeraten.
 - Eine `AppList` wird nie geändert, nur durch eine neue ersetzt; Zähler der Benutzer im Block davor.
 - AppDb hängt von keinem anderen Projekt ab, nur vom Devkit. BenchBar benutzt davon nur `include/` und `client/`
   und baut es mit eigenen Pfaden: `B`, `O` und `DEVKIT` müssen von außen setzbar bleiben.

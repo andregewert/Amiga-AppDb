@@ -4,7 +4,7 @@ AppDb ist die Datenbank der installierten Programme für AmigaOS 3.2.
 
 Jedes Programm, das andere startet, braucht eine Liste davon: ein Startmenü, ein Dock, ein Dateimanager. Mit AppDb ist es für alle dieselbe. Sie besteht aus kleinen Textdateien, eine je Programm, und die pflegen Sie in einem Fenster, mit Shell-Befehlen oder im Texteditor.
 
-Dies ist das Handbuch. Wer AppDb gerade kopiert hat, beginnt mit [Erste Schritte](#erste-schritte).
+Dies ist das Handbuch. Wer AppDb gerade installiert hat, beginnt mit [Erste Schritte](#erste-schritte).
 
 ## Überblick
 
@@ -19,23 +19,25 @@ AppDb selbst hat kein Fenster und kein Menü. Zu sehen ist die Liste in den Prog
 
 ## Installation
 
-Voraussetzung ist AmigaOS 3.2. Die Dateien lassen sich im System verteilen oder in einer gemeinsamen Schublade lassen.
+Voraussetzung ist AmigaOS 3.2. Starten Sie das Skript `Install`. Es stellt einige Fragen und zeigt, was wohin kommt, bevor etwas kopiert wird. Am Ende bietet es an, Ihre Schubladen nach bekannten Programmen zu durchsuchen und sie einzutragen.
 
-| Teil | Im System | In einer Schublade |
-|---|---|---|
-| AppDb, AppRun, AppScan | `C:` | zusammen |
-| KnownPrograms | `S:` | neben AppScan und AppDbEditor |
-| AppDbEditor | `SYS:Tools` | zusammen |
-| Kataloge | `LOCALE:Catalogs` | `Catalogs` neben den Programmen |
-| Einträge aus `Applications` | `SYS:S/Applications` | `SYS:S/Applications` |
+| Teil | Ort |
+|---|---|
+| AppDb, AppRun, AppScan | `C:` |
+| KnownPrograms | `S:` |
+| AppDbEditor | `SYS:Tools` |
+| Kataloge | `LOCALE:Catalogs` |
+| Dieses Handbuch | `LOCALE:Help` |
+| Einträge der Programme | `SYS:S/Applications` |
+| Icon für den automatischen Start, auf Wunsch | `SYS:WBStartup` |
 
-Die Einträge liegen immer in `SYS:S/Applications`, denn dort suchen alle Programme. Vorhandene Dateien sollten Sie nicht überschreiben, wenn Sie sie geändert haben.
-
-Liegt AppDbEditor nicht in `SYS:Tools`, passen Sie in `AppDbEditor.desktop` die Pfade bei `Exec` und `TryExec` an. Sonst fehlt er in den Menüs.
+Diese Orte sind fest, denn alle Programme sollen dasselbe AppDb benutzen. Auch BenchBar installiert AppDb dorthin. Eine neuere Version wird dabei nie durch eine ältere ersetzt. Bei einer neuen Version bleiben vorhandene Einträge erhalten.
 
 ### Starten und beenden
 
-Programme, die AppDb brauchen, starten es meistens selbst. Sie finden es in ihrer eigenen Schublade oder in `C:`. Soll es schon beim Start des Amiga laufen, genügt eine Zeile in `S:User-Startup`:
+Viele Programme, die AppDb brauchen, starten es selbst, zum Beispiel BenchBar und AppRun. Für ARexx-Skripte und alle anderen läuft es am besten schon ab dem Start der Workbench. Dafür legt der Installer auf Wunsch ein Icon nach `SYS:WBStartup`, dessen Standardprogramm `C:AppDb` ist. Ziehen Sie es heraus, wenn Sie den automatischen Start nicht mehr möchten.
+
+Von Hand startet es in der Shell:
 
 ```
 Run >NIL: AppDb
@@ -237,6 +239,8 @@ END
 LAUNCH 'Clock'
 ```
 
+Ein größeres Beispiel ist `AppMenu.rexx` in der Schublade `Developer/Examples` des Archivs: Es zeigt die Programme einer Kategorie und startet das gewählte.
+
 ## Für Entwickler
 
 AppDb ist für andere Programme gemacht. Zwei Dinge sind möglich: Ihr Programm trägt sich bei der Installation ein, oder es benutzt die Liste selbst.
@@ -275,7 +279,7 @@ Ein vorhandener Eintrag bleibt dabei erhalten, denn der Anwender kann ihn geänd
 
 AppDb gibt jedem Programm die sortierte Liste der installierten Anwendungen, mit übersetzten Namen, Icons, Kategorien und Befehlszeilen. Es startet sie, auf Wunsch mit Dateien, und meldet, wenn sich etwas geändert hat.
 
-Ihr Programm übersetzt eine weitere Datei mit, `client/appdb_client.c`, und ruft einige Funktionen auf:
+Alles Nötige liegt in der Schublade `Developer` des Archivs. Ihr Programm übersetzt eine weitere Datei mit, `appdb_client.c`, und ruft einige Funktionen auf:
 
 ```
 const AppList *apps = appdb_get(1UL << sigbit);
@@ -290,10 +294,10 @@ if (apps) {
 
 - Die Liste ändert sich nie, während Ihr Programm sie benutzt. Das Signal meldet, dass es eine neue gibt; dann holt `appdb_get()` sie.
 - Vor dem Ende ruft jede Task `appdb_unsubscribe()` auf und gibt ihre Listen mit `appdb_release()` zurück.
-- Läuft AppDb nicht, gibt `appdb_get()` `NULL` zurück. `appdb_start()` startet es, aus der Schublade Ihres Programms oder aus `C:`. Sie dürfen AppDb also mitliefern.
+- Läuft AppDb nicht, gibt `appdb_get()` `NULL` zurück. `appdb_start()` startet es, aus der Schublade Ihres Programms oder aus `C:`. Sie dürfen AppDb also mitliefern. Installieren Sie es am besten nach `C:`, aber nie über eine neuere Version.
 - Heute übersetzte Programme laufen auch mit jedem späteren AppDb, denn die Schnittstelle wird nur ergänzt.
 
-Alle Funktionen erklärt `include/appdb.h`, die Felder der Liste `include/applist.h`. Ein vollständiges Beispiel ist `client/example/AppList.c`: Es zeigt die Liste und wartet auf Wunsch auf Änderungen. Alles steht unter der MIT-Lizenz und darf in eigenen Programmen benutzt werden, auch in kommerziellen.
+Alle Funktionen und die Felder der Liste beschreibt `AppDb-API.guide` (englisch). Ein vollständiges Beispiel ist `AppList.c`: Es zeigt die Liste und wartet auf Wunsch auf Änderungen. Alles steht unter der MIT-Lizenz und darf in eigenen Programmen benutzt werden, auch in kommerziellen.
 
 ## Wenn etwas nicht klappt
 
@@ -301,7 +305,7 @@ Alle Funktionen erklärt `include/appdb.h`, die Felder der Liste `include/applis
 - **Ein Programm auf einer Wechselplatte oder einem Laufwerk im Netz fehlt.** Es war nicht erreichbar, als AppDb die Einträge gelesen hat. `AppDb RESCAN` liest sie neu.
 - **Änderungen erscheinen erst nach einem Neustart.** Das Dateisystem meldet sie nicht. Auch hier hilft `AppDb RESCAN`.
 - **Umlaute sind falsch.** Die Datei wurde als UTF-8 gespeichert, sie muss ISO-8859-1 sein.
-- **„AppDb läuft nicht.“** Es liegt weder in `C:` noch neben dem Programm, das es starten will.
+- **„AppDb läuft nicht.“** Es fehlt in `C:`, oder es wurde beendet, und das Programm startet es nicht selbst.
 
 ## Autor und Lizenz
 
@@ -313,4 +317,4 @@ Wer sich bedanken oder mich unterstützen möchte, schickt mir bitte eine Postka
 
 Der Code wurde weitgehend mit Claude Code (Anthropic) geschrieben. Konzept, Entscheidungen und Tests auf dem Amiga: André Gewert.
 
-AppDb steht unter der MIT-Lizenz, siehe die Datei `LICENSE`. Die Quellen liegen unter https://github.com/andregewert/Amiga-AppDb.
+AppDb steht unter der MIT-Lizenz, siehe die Datei `LICENSE`. Die Quellen liegen im Archiv und unter https://github.com/andregewert/Amiga-AppDb.

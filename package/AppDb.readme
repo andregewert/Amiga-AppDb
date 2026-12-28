@@ -1,0 +1,91 @@
+Short:        One list of programs for all launchers
+Author:       André Gewert <agewert@ubergeek.de>
+Uploader:     André Gewert <agewert@ubergeek.de>
+Type:         util/wb
+Version:      0.1
+Architecture: m68k-amigaos >= 3.2.0
+Requires:     AmigaOS 3.2
+Distribution: Aminet
+
+AppDb knows which programs are installed on your Amiga and tells every
+program that asks: start menus, docks, file managers, ARexx scripts. So you
+look after one list instead of one per launcher. English and German.
+
+ - One small text file per program, as defined by freedesktop.org and used
+   on Linux for many years
+ - AppDbEditor: edit the entries in a window, drop icons to add programs
+ - AppRun: start any program from the Shell by its name, wherever it is
+ - AppScan: finds known programs on your disks and enters them
+ - Entries for the programs of AmigaOS 3.2 come along
+ - Changes are noticed at once, names and comments can be translated
+ - For programmers: one C file to compile along, or the ARexx port
+ - No patches of the system
+
+Installation: start the script Install.
+
+The manual is AppDb.guide. The drawer Developer has everything for
+programmers. The sources are included.
+
+BenchBar, a taskbar with a start menu, uses AppDb and brings it along:
+https://github.com/andregewert/Amiga-BenchBar
+
+History
+-------
+0.1 (25.12.2026)
+ - first release
+
+License
+-------
+MIT License, see LICENSE.
+
+Deutsch
+-------
+AppDb weiß, welche Programme auf Ihrem Amiga installiert sind, und sagt es
+jedem Programm, das danach fragt: Startmenüs, Docks, Dateimanagern,
+ARexx-Skripten. So pflegen Sie eine Liste statt einer je Starter. Deutsch
+und Englisch.
+
+ - Je Programm eine kleine Textdatei nach dem Standard von freedesktop.org,
+   den Linux seit vielen Jahren benutzt
+ - AppDbEditor: Einträge in einem Fenster bearbeiten, neue durch Ablegen
+   eines Icons
+ - AppRun: startet jedes Programm in der Shell über seinen Namen, egal wo es
+   liegt
+ - AppScan: findet bekannte Programme auf Ihren Laufwerken und trägt sie ein
+ - Einträge für die Programme von AmigaOS 3.2 liegen bei
+ - Änderungen werden sofort bemerkt, Namen und Beschreibungen übersetzt
+ - Für Programmierer: eine C-Datei zum Mitübersetzen oder der ARexx-Port
+ - Keine Patches am System
+
+Installation: das Skript Install starten.
+
+Das Handbuch ist AppDb.guide. In der Schublade Developer liegt alles für
+Programmierer (englisch). Die Quellen liegen bei.
+
+BenchBar, eine Taskleiste mit Startmenü, benutzt AppDb und bringt es mit:
+https://github.com/andregewert/Amiga-BenchBar
+
+Versionsgeschichte
+------------------
+0.1 (25.12.2026)
+ - erste Veröffentlichung
+
+Author / Autor
+--------------
+André Gewert
+Elisenstraße 4
+23554 Lübeck, Germany
+E-Mail: agewert@ubergeek.de
+Web:    https://www.ubergeek.de
+
+If you like this software and want to say thank you or support me, please
+send a postcard to the address above.
+
+Wer sich bedanken oder mich unterstützen möchte, schickt mir bitte eine
+Postkarte an die genannte Adresse.
+
+Most of the code was written with Claude Code (Anthropic). Concept,
+decisions and tests on the Amiga: André Gewert.
+
+Der Code wurde weitgehend mit Claude Code (Anthropic) geschrieben.
+Konzept, Entscheidungen und Tests auf dem Amiga: André Gewert.

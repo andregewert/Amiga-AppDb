@@ -90,7 +90,7 @@ Die Funktionen sind in `include/appdb.h` beschrieben, die Liste in `include/appl
 
 ## Installation
 
-Vorausgesetzt wird AmigaOS 3.2. Zurzeit ist AppDb Teil des Archivs von [BenchBar](https://github.com/andregewert/Amiga-BenchBar), das es auch installiert. Ein eigenes Paket folgt.
+Vorausgesetzt wird AmigaOS 3.2. Archiv auspacken und das Skript `Install` starten. [BenchBar](https://github.com/andregewert/Amiga-BenchBar) bringt AppDb ebenfalls mit.
 
 ## Bauen
 
@@ -101,6 +101,7 @@ git submodule update --init
 make          # bin/
 make check    # Host-Tests
 make guide    # Handbuch und Format als AmigaGuide
+make dist     # dist/AppDb.lha
 make docs     # die Quellen als HTML
 ```
 

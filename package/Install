@@ -1,0 +1,211 @@
+;
+; $VER: Install_AppDb 0.1 (25.12.2026)
+; Installer script for AppDb, AppDbEditor, AppRun, AppScan and the manual
+; Copyright (c) 2026 André Gewert, MIT License
+;
+; AppDb, AppRun and AppScan go to C:, the list of known programs to S:,
+; AppDbEditor to SYS:Tools, the catalogs to LOCALE:Catalogs and the manual to
+; LOCALE:Help. There is no choice of a drawer: programs look for AppDb beside
+; themselves and in C:, and one copy for all of them cannot be out of date.
+; Other packages like BenchBar install AppDb in the same places. So nothing is
+; copied if the installed one is newer than that of this archive.
+; For the automatic start SYS:WBStartup gets a project (Startup/ in the archive)
+; whose default tool is C:AppDb.
+; The desktop files go to SYS:S/Applications, which belongs to all programs.
+; Those that are there already are kept: the user may have changed them. Only
+; that of AppDbEditor is replaced when the program has got a new place.
+; At the end AppScan can search drawers of the user's choice for known programs
+; and enter them. Its output goes to a window of its own.
+; The drawer Developer stays in the archive.
+;
+; Languages: English is built in. Every translation is a drawer in Catalogs/;
+; for a new one add its name to #langs and a choice to the question below.
+;
+(set #l (if (= @language "deutsch") 1 0))
+(set @app-name "AppDb")
+(set @default-dest "C:")
+
+(if (< (/ (getversion "intuition.library" (resident)) 65536) 47)
+    (abort
+        (select #l
+            "AppDb needs AmigaOS 3.2."
+            "AppDb braucht AmigaOS 3.2.")))
+
+(welcome
+    (select #l
+        "Welcome to the installation of AppDb, the database of the installed programs."
+        "Willkommen zur Installation von AppDb, der Datenbank der installierten Programme."))
+
+; never replace a newer version, it may have come with another package
+(if (exists "C:AppDb" (noreq))
+    (if (> (getversion "C:AppDb") (getversion "AppDb"))
+        (abort
+            (select #l
+                "A newer version of AppDb is installed already. Nothing was changed."
+                "Es ist schon eine neuere Version von AppDb installiert. Nichts wurde geändert."))))
+
+; copies one file of the archive to #to
+(procedure P_COPYFILE #file #to #prompt
+    (copyfiles
+        (prompt #prompt)
+        (help @copyfiles-help)
+        (source #file)
+        (dest #to)))
+
+; copies the icon of #name from the chosen set to #to
+(procedure P_ICON #name #to
+    (copyfiles
+        (prompt (select #l "Copying the icons" "Die Icons werden kopiert"))
+        (help @copyfiles-help)
+        (source (tackon #set (cat #name ".info")))
+        (dest #to)))
+
+; deletes a file, if it is there
+(procedure P_DELETE #file
+    (if (= (exists #file (noreq)) 1)
+        (delete #file)))
+
+(set #start
+    (askbool
+        (prompt (select #l
+            "Should AppDb start automatically together with the Workbench? Many programs start it themselves when they need it, ARexx scripts do not. An icon in SYS:WBStartup is used for this."
+            "Soll AppDb automatisch mit der Workbench starten? Viele Programme starten es selbst, wenn sie es brauchen, ARexx-Skripte nicht. Dazu kommt ein Icon nach SYS:WBStartup."))
+        (help @askbool-help)
+        (default 1)))
+
+(set #style
+    (askchoice
+        (prompt (select #l "Which icons do you want?" "Welche Icons möchten Sie?"))
+        (help @askchoice-help)
+        (choices "Classic" "Modern Icons" "NewIcons")
+        (default 1)))
+(set #set (tackon "Icons" (select #style "Classic" "ModernIcons" "NewIcons")))
+
+; catalogs: English is built in, the system language is preselected
+(set #langs
+    (askoptions
+        (prompt (select #l
+            "Which languages do you want? English is always included."
+            "Welche Sprachen möchten Sie? Englisch ist immer dabei."))
+        (help @askoptions-help)
+        (choices "Deutsch")
+        (default (if (= @language "deutsch") 1 0))))
+
+; everything is known now: tell the user what goes where before the first file
+; is copied. Keep this short, the window of the Installer is small
+(message
+    (cat
+        (select #l
+            "Nothing has been copied yet. These files will be installed:\n\n"
+            "Bisher wurde nichts kopiert. Das wird installiert:\n\n")
+        "AppDb, AppRun, AppScan: C:\n"
+        "KnownPrograms: S:\n"
+        "AppDbEditor: SYS:Tools\n"
+        (if #start
+            (select #l "Icon for the start: SYS:WBStartup\n" "Icon für den Start: SYS:WBStartup\n")
+            "")
+        (select #l "Manual: " "Handbuch: ") "LOCALE:Help/AppDb.guide\n"
+        (if (IN #langs 0)
+            (cat (select #l "Catalogs: " "Kataloge: ") "LOCALE:Catalogs/deutsch\n")
+            "")
+        (select #l "Entries of programs: " "Einträge der Programme: ") "SYS:S/Applications\n"
+        (select #l
+            "\nMissing drawers are created. Entries that exist already are kept."
+            "\nFehlende Schubladen werden angelegt. Vorhandene Einträge bleiben erhalten.")))
+
+; whether the entry of AppDbEditor has to name a new place
+(set #neweditor (= (exists "SYS:Tools/AppDbEditor" (noreq)) 0))
+
+; the programs. KnownPrograms.user belongs to the user
+(P_COPYFILE "AppDb" "C:" (select #l "Copying AppDb" "AppDb wird kopiert"))
+(P_COPYFILE "AppRun" "C:" (select #l "Copying AppRun" "AppRun wird kopiert"))
+(P_COPYFILE "AppScan" "C:" (select #l "Copying AppScan" "AppScan wird kopiert"))
+(P_COPYFILE "KnownPrograms" "S:"
+    (select #l "Copying the list of known programs" "Die Liste der bekannten Programme wird kopiert"))
+(P_COPYFILE "AppDbEditor" "SYS:Tools" (select #l "Copying AppDbEditor" "AppDbEditor wird kopiert"))
+(P_ICON "AppDbEditor" "SYS:Tools")
+
+; the entries of the programs
+(if (= (exists "SYS:S/Applications" (noreq)) 0)
+    (makedir "SYS:S/Applications"))
+(foreach "Applications" "#?.desktop"
+    (
+        (set #copy (= (exists (tackon "SYS:S/Applications" @each-name) (noreq)) 0))
+        (if (AND (= @each-name "AppDbEditor.desktop") #neweditor) (set #copy 1))
+        (if #copy
+            (P_COPYFILE (tackon "Applications" @each-name) "SYS:S/Applications"
+                (select #l "Copying the entries of the programs"
+                           "Die Einträge der Programme werden kopiert")))))
+
+; the catalogs
+(if (IN #langs 0)
+    (
+        (if (= (exists "LOCALE:Catalogs/deutsch" (noreq)) 0)
+            (makedir "LOCALE:Catalogs/deutsch"))
+        (copyfiles
+            (prompt (select #l "Copying the German catalogs" "Die deutschen Kataloge werden kopiert"))
+            (help @copyfiles-help)
+            (source "Catalogs/deutsch")
+            (dest "LOCALE:Catalogs/deutsch")
+            (pattern "#?.catalog"))))
+
+; the manual
+(if (= (exists "LOCALE:Help" (noreq)) 0)
+    (makedir "LOCALE:Help"))
+(P_COPYFILE "AppDb.guide" "LOCALE:Help" (select #l "Copying the manual" "Das Handbuch wird kopiert"))
+(P_ICON "AppDb.guide" "LOCALE:Help")
+
+; the automatic start, or its end
+(if #start
+    (
+        (P_COPYFILE "Startup/AppDb" "SYS:WBStartup"
+            (select #l "Copying the icon for the start" "Das Icon für den Start wird kopiert"))
+        (P_ICON "Startup/AppDb" "SYS:WBStartup"))
+    (
+        (P_DELETE "SYS:WBStartup/AppDb")
+        (P_DELETE "SYS:WBStartup/AppDb.info")))
+
+; an older version that is running makes room for the new one; it returns 0 only
+; if there was one. The new one ends at once if the old one is still there, so
+; that gets a moment
+(set #running (= (run "C:AppDb >NIL: QUIT") 0))
+(if (OR #running #start)
+    (
+        (run "Wait 1")
+        (run "Run >NIL: <NIL: C:AppDb")))
+
+(set #more
+    (askbool
+        (prompt (select #l
+            "AppDb is installed. Should it look for known programs now and enter them? You choose the drawers. Entries that exist are kept."
+            "AppDb ist installiert. Soll jetzt nach bekannten Programmen gesucht werden, um sie einzutragen? Sie wählen die Schubladen aus. Vorhandene Einträge bleiben erhalten."))
+        (help @askbool-help)
+        (default 1)))
+(set #drawer (if (exists "Work:" (noreq)) "Work:" "SYS:"))
+(while #more
+    (
+        (set #drawer
+            (askdir
+                (prompt (select #l
+                    "Which drawer or disk should be searched? All drawers in it are searched, too."
+                    "Welche Schublade oder welches Laufwerk soll durchsucht werden? Alle Schubladen darin werden ebenfalls durchsucht."))
+                (help @askdir-help)
+                (default #drawer)))
+        (working
+            (select #l
+                "Looking for known programs. The result is shown in a window of its own; close it when you have read it."
+                "Bekannte Programme werden gesucht. Das Ergebnis erscheint in einem eigenen Fenster; schließen Sie es, wenn Sie es gelesen haben."))
+        (run
+            (cat "C:AppScan >\"CON:0/30/640/180/AppScan/AUTO/CLOSE/WAIT\" \"" #drawer "\""))
+        (set #more
+            (askbool
+                (prompt (select #l
+                    "Should another drawer be searched?"
+                    "Soll noch eine Schublade durchsucht werden?"))
+                (help @askbool-help)
+                (default 0)))))
+
+(exit
+    (select #l
+        "AppDb has been installed. Enter \"AppRun LIST\" in a Shell to see the programs it knows. New ones are added with AppDbEditor in SYS:Tools.\n\nThe manual: LOCALE:Help/AppDb.guide"
+        "AppDb ist installiert. Mit \"AppRun LIST\" in einer Shell sehen Sie die Programme, die es kennt. Neue nehmen Sie mit AppDbEditor in SYS:Tools auf.\n\nDas Handbuch: LOCALE:Help/AppDb.guide"))
