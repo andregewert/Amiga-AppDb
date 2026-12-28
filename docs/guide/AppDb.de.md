@@ -1,8 +1,8 @@
 # AppDb
 
-AppDb ist die Datenbank der installierten Programme für AmigaOS 3.2.
+AppDb ist eine Datenbank der installierten Programme unter AmigaOS 3.2.
 
-Jedes Programm, das andere startet, braucht eine Liste davon: ein Startmenü, ein Dock, ein Dateimanager. Mit AppDb ist es für alle dieselbe. Sie besteht aus kleinen Textdateien, eine je Programm, und die pflegen Sie in einem Fenster, mit Shell-Befehlen oder im Texteditor.
+Jedes Programm, das andere startet, braucht eine Liste davon: ein Startmenü, ein Dock, ein Dateimanager. AppDb ist der Versuch, eine **einheitliche** Anwendungs-Datenbank für diese Programme bereitzustellen. Die Datenbank besteht aus kleinen Textdateien, eine je Programm. Sie können sie selbst bearbeiten (mit einem grafischen Programm, mit Shell-Befehlen oder im Texteditor), und Anwendungen können ihre eigenen Einträge anlegen.
 
 Dies ist das Handbuch. Wer AppDb gerade installiert hat, beginnt mit [Erste Schritte](#erste-schritte).
 
@@ -47,7 +47,8 @@ AppDb läuft nur einmal; ein zweiter Start endet ohne Meldung. Beenden lässt es
 
 ### Erste Schritte
 
-Die Programme von AmigaOS 3.2 haben schon Einträge. Diese Zeilen in der Shell nehmen die übrigen dazu, hier von `Work:`:
+AppDb bringt bereits Einträge für alle relevanten Programme von AmigaOS 3.2 mit.
+Mit den folgenden Shell-Befehlen werden weitere Programme hinzugefügt, hier von `Work:`
 
 ```
 AppScan Work: LIST
