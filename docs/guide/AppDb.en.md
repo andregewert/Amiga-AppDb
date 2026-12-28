@@ -19,7 +19,9 @@ AppDb itself has no window and no menu. You see the list in the programs that us
 
 ## Installation
 
-AmigaOS 3.2 is required. Start the script `Install`. It asks a few questions and shows what goes where before anything is copied. At the end it offers to search your drawers for known programs and to enter them.
+AmigaOS 3.2 is required. AppDb should also work with AmigaOS 3.9, but that is not tested; reports are welcome.
+
+Start the script `Install`. It asks a few questions and shows what goes where before anything is copied. At the end it offers to search your drawers for known programs and to enter them.
 
 | Part | Place |
 |---|---|

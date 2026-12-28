@@ -28,7 +28,6 @@
 #include <proto/intuition.h>
 #include <proto/layout.h>
 #include <proto/listbrowser.h>
-#include <proto/utility.h>
 #include <proto/window.h>
 #include <clib/alib_protos.h>
 
@@ -192,6 +191,36 @@ static LONG text_width(const char *text)
 }
 
 /**
+ * @brief Append a character to #status_text, called by RawDoFmt().
+ * @param c The character.
+ * @param next Where it goes; what does not fit is left out.
+ */
+static void put_status(register char c __asm("d0"), register char **next __asm("a3"))
+{
+    if (*next < status_text + STATUS_SIZE - 1) *(*next)++ = c;
+}
+
+/**
+ * @brief Set #status_text.
+ *
+ * SNPrintf() of utility.library would need AmigaOS 3.2.
+ *
+ * @param message Number of the message.
+ * @param a Its first argument.
+ * @param b Its second argument.
+ */
+static void set_status(LONG message, LONG a, LONG b)
+{
+    LONG args[2];
+    char *next = status_text;
+
+    args[0] = a;
+    args[1] = b;
+    RawDoFmt((STRPTR)S(message), args, (VOID (*)())put_status, &next);
+    *next = 0;
+}
+
+/**
  * @brief Show the drawer that is searched or the result.
  *
  * Paths that are too long lose their beginning.
@@ -210,15 +239,15 @@ static void show_status(void)
             now.ds_Tick >= last.ds_Tick)
             return;
         strcpy(path, progscan_path(scan));
-        SNPrintf((STRPTR)status_text, STATUS_SIZE, (STRPTR)S(MSG_SEARCHING), (ULONG)path);
+        set_status(MSG_SEARCHING, (LONG)path, 0);
         while (text_width(status_text) > room && strlen(path) > 8) {
             /* "..." and the rest without its first four characters */
             memmove(path + 3, path + 7, strlen(path + 7) + 1);
             memcpy(path, "...", 3);
-            SNPrintf((STRPTR)status_text, STATUS_SIZE, (STRPTR)S(MSG_SEARCHING), (ULONG)path);
+            set_status(MSG_SEARCHING, (LONG)path, 0);
         }
     } else {
-        SNPrintf((STRPTR)status_text, STATUS_SIZE, (STRPTR)S(MSG_FOUND), found, present);
+        set_status(MSG_FOUND, found, present);
     }
     last = now;
     SetGadgetAttrs((struct Gadget *)status, win, NULL, GA_Text, (ULONG)status_text, TAG_DONE);

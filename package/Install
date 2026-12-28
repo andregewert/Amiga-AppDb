@@ -25,16 +25,27 @@
 (set @app-name "AppDb")
 (set @default-dest "C:")
 
-(if (< (/ (getversion "intuition.library" (resident)) 65536) 47)
-    (abort
-        (select #l
-            "AppDb needs AmigaOS 3.2."
-            "AppDb braucht AmigaOS 3.2.")))
+; AmigaOS 3.2 has V47 of everything. 3.9 has V45 of workbench.library, which
+; AppDb needs, but still the ROM of 3.1. AppDbEditor needs ReAction
+(set #untested (< (/ (getversion "intuition.library" (resident)) 65536) 47))
+(if #untested
+    (if (OR (< (/ (getversion "workbench.library" (resident)) 65536) 45)
+            (= (exists "SYS:Classes/Gadgets/chooser.gadget" (noreq)) 0))
+        (abort
+            (select #l
+                "AppDb needs AmigaOS 3.2 or 3.9."
+                "AppDb braucht AmigaOS 3.2 oder 3.9."))))
 
 (welcome
     (select #l
         "Welcome to the installation of AppDb, the database of the installed programs."
         "Willkommen zur Installation von AppDb, der Datenbank der installierten Programme."))
+
+(if #untested
+    (message
+        (select #l
+            "AppDb is made for AmigaOS 3.2. It should also work with your older version, but that has not been tested."
+            "AppDb ist für AmigaOS 3.2 gemacht. Es sollte auch mit Ihrer älteren Version laufen, das ist aber nicht getestet.")))
 
 ; never replace a newer version, it may have come with another package
 (if (exists "C:AppDb" (noreq))

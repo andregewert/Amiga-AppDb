@@ -3,8 +3,8 @@ Author:       André Gewert <agewert@ubergeek.de>
 Uploader:     André Gewert <agewert@ubergeek.de>
 Type:         util/wb
 Version:      0.1
-Architecture: m68k-amigaos >= 3.2.0
-Requires:     AmigaOS 3.2
+Architecture: m68k-amigaos >= 3.9.0
+Requires:     AmigaOS 3.2 (3.9 should work, but is not tested)
 Distribution: Aminet
 
 AppDb knows which programs are installed on your Amiga and tells every

@@ -19,7 +19,9 @@ AppDb selbst hat kein Fenster und kein Menü. Zu sehen ist die Liste in den Prog
 
 ## Installation
 
-Voraussetzung ist AmigaOS 3.2. Starten Sie das Skript `Install`. Es stellt einige Fragen und zeigt, was wohin kommt, bevor etwas kopiert wird. Am Ende bietet es an, Ihre Schubladen nach bekannten Programmen zu durchsuchen und sie einzutragen.
+Voraussetzung ist AmigaOS 3.2. Mit AmigaOS 3.9 sollte AppDb auch laufen, getestet ist das nicht; über Berichte freue ich mich.
+
+Starten Sie das Skript `Install`. Es stellt einige Fragen und zeigt, was wohin kommt, bevor etwas kopiert wird. Am Ende bietet es an, Ihre Schubladen nach bekannten Programmen zu durchsuchen und sie einzutragen.
 
 | Teil | Ort |
 |---|---|

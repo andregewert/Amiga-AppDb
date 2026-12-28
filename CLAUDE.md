@@ -52,6 +52,10 @@ Vor Änderungen am Editor `amiga-devkit/docs/ReAction-Styleguide.md` lesen.
 - AppDb hängt von keinem anderen Projekt ab, nur vom Devkit. BenchBar benutzt davon nur `include/` und `client/`
   und baut es mit eigenen Pfaden: `B`, `O` und `DEVKIT` müssen von außen setzbar bleiben.
 - `desktop.c`, `packlist.c`, `deskfile.c`, `known.c` und `lookup.c` bleiben reines ANSI-C ohne Amiga-Header.
+- AppDb soll auch mit AmigaOS 3.9 laufen (Entscheidung des Benutzers, nicht getestet; das wird auch so gesagt):
+  keine Funktionen oder Attribute benutzen, die neuer als V45 sind, etwa `SNPrintf()` (V47). Die Versionen stehen im NDK in den
+  Dateien `SFD/*.sfd` (`==version`) und in den Headern. 3.5 und 3.1 werden nicht unterstützt. Unter 3.1 wäre ClassAct, der
+  Vorläufer von ReAction, für den Editor denkbar; dafür müssten die Unterschiede sehr genau geprüft werden.
 - Keine Intuition-Funktionen patchen (Entscheidung des Benutzers).
 - `UtilityBase` nie selbst definieren (Ausnahme von der Regel „Basen mit `= NULL`“): libnix multipliziert und
   dividiert auf dem 68000 über die utility.library und öffnet sie im Startcode. Eine eigene Basis verdeckt
