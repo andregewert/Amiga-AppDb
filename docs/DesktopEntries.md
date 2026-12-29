@@ -1,6 +1,6 @@
 # Desktop entries on AmigaOS
 
-A desktop entry is a small text file that describes how a program is started and how it appears in menus: its name, what it is for, its icon and its command. On Linux every program brings one along, and every start menu, dock and search reads them. This document describes the same for AmigaOS 3.2.
+A desktop entry is a small text file that describes how a program is started and how it appears in menus: its name, what it is for, its icon and its command. On Linux every program brings one along, and every start menu, dock and search reads them. This document describes the same for AmigaOS.
 
 It is for authors of programs, who write such files, and for authors of launchers, docks and file managers, who read them. Nobody needs a certain program for that: The files are plain text in a known place. AppDb is one reader, and it hands what it has read to other programs.
 

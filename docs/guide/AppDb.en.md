@@ -1,6 +1,6 @@
 # AppDb
 
-AppDb is a directory of the programs you can start under AmigaOS 3.2: what they are called, how to start them and how they appear in menus.
+AppDb is a directory of the programs you can start under AmigaOS: what they are called, how to start them and how they appear in menus.
 
 Every program that starts others needs a list of them: a start menu, a dock, a file manager. AppDb is the attempt to provide a **common** directory for all these programs. It consists of small text files, one per program. You can edit it yourself (with a graphical program, with Shell commands or in a text editor), and applications can create their own entries.
 
@@ -59,7 +59,7 @@ AppDb runs only once; a second start ends without a message. To quit, use Exchan
 
 ### First steps
 
-AppDb already comes with entries for all relevant programs of AmigaOS 3.2.
+AppDb already comes with entries for all relevant programs of AmigaOS.
 The following Shell commands add more programs, here from `Work:`
 
 ```
@@ -182,7 +182,7 @@ Categories=Utility;
 
 The files are ISO-8859-1, not UTF-8. AppDb notices when a file is added, changed or deleted, and tells the other programs at once. `AppDb CHECK` finds mistakes.
 
-Entries for the programs of AmigaOS 3.2 come along. If a program is not installed, its entry does not appear anywhere.
+Entries for the programs of AmigaOS come along. If a program is not installed, its entry does not appear anywhere.
 
 ### Keys of desktop files
 

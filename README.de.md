@@ -2,7 +2,7 @@
 
 *[English version](README.md)*
 
-AppDb ist ein Verzeichnis der Programme, die Sie auf Ihrem Amiga starten können, und gibt es jedem Programm, das danach fragt. Für AmigaOS 3.2.
+AppDb ist ein Verzeichnis der Programme, die Sie auf Ihrem Amiga starten können, und gibt es jedem Programm, das danach fragt. Für AmigaOS.
 
 Jedes Dock, jedes Startmenü und jeder Starter auf dem Amiga hat seine eigene Liste von Programmen, und jede füllen Sie von Hand. Mit AppDb gibt es eine Liste für alle: eine Schublade mit einer kleinen Textdatei je Programm.
 
@@ -31,7 +31,7 @@ AppDb ist kein Paketmanager: Es verzeichnet nur, was ein Anwender startet, also 
 | **AppRun** | Shell-Befehl: listet und startet Programme, legt Einträge an und löscht sie |
 | **AppScan** | Shell-Befehl: sucht in Schubladen und auf Laufwerken nach bekannten Programmen und trägt sie ein |
 
-Einträge für die Programme von AmigaOS 3.2 liegen bei. Alle Programme sprechen Deutsch und Englisch.
+Einträge für die Programme von AmigaOS liegen bei. Alle Programme sprechen Deutsch und Englisch.
 
 ## Für Anwender
 

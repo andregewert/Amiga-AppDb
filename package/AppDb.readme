@@ -19,7 +19,7 @@ are not listed, and nothing is installed or removed.
  - AppDbEditor: edit the entries in a window, drop icons to add programs
  - AppRun: start any program from the Shell by its name, wherever it is
  - AppScan: finds known programs on your disks and enters them
- - Entries for the programs of AmigaOS 3.2 come along
+ - Entries for the programs of AmigaOS come along
  - Changes are noticed at once, names and comments can be translated
  - For programmers: one C file to compile along, or the ARexx port
  - No patches of the system
@@ -58,7 +58,7 @@ sind nicht verzeichnet, und es wird nichts installiert oder entfernt.
  - AppRun: startet jedes Programm in der Shell über seinen Namen, egal wo es
    liegt
  - AppScan: findet bekannte Programme auf Ihren Laufwerken und trägt sie ein
- - Einträge für die Programme von AmigaOS 3.2 liegen bei
+ - Einträge für die Programme von AmigaOS liegen bei
  - Änderungen werden sofort bemerkt, Namen und Beschreibungen übersetzt
  - Für Programmierer: eine C-Datei zum Mitübersetzen oder der ARexx-Port
  - Keine Patches am System
