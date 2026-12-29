@@ -48,7 +48,7 @@
 #include "search.h"
 #include "ui.h"
 
-#define VERSION_TEXT "0.1 (25.12.2026)"     /**< version for $VER */
+#define VERSION_TEXT "1.0 (29.12.2026)"     /**< version for $VER */
 #define MAX_LANGS    10                     /**< most languages of the user */
 #define FILE_SIZE    108                    /**< longest file name, with NUL */
 

@@ -31,7 +31,7 @@
 #include "progscan.h"
 
 #define APPNAME      "AppScan"              /**< name of the program */
-#define VERSION_TEXT "0.1 (25.12.2026)"     /**< version for $VER */
+#define VERSION_TEXT "1.0 (29.12.2026)"     /**< version for $VER */
 #define TEMPLATE     "DRAWER/A/M,LIST/S,UNKNOWN/S,DATABASE/K"   /**< the arguments */
 
 /** Stack of the program. */

@@ -121,26 +121,26 @@ check: $(addprefix $(B)/test/,natsorttest deskfiletest appdbtest)
 
 # documentation comments (Doxygen), fails on warnings
 include $(DEVKIT)/make/docs.mk
-$(eval $(call DOXYGEN_DOCS,docs-appdb,AppDb,0.1,include client src common test,$(B)/docs-appdb))
-$(eval $(call DOXYGEN_DOCS,docs-editor,AppDbEditor,0.1,editor,$(B)/docs-editor))
-$(eval $(call DOXYGEN_DOCS,docs-apprun,AppRun,0.1,shell,$(B)/docs-apprun))
-$(eval $(call DOXYGEN_DOCS,docs-appscan,AppScan,0.1,appscan,$(B)/docs-appscan))
+$(eval $(call DOXYGEN_DOCS,docs-appdb,AppDb,1.0,include client src common test,$(B)/docs-appdb))
+$(eval $(call DOXYGEN_DOCS,docs-editor,AppDbEditor,1.0,editor,$(B)/docs-editor))
+$(eval $(call DOXYGEN_DOCS,docs-apprun,AppRun,1.0,shell,$(B)/docs-apprun))
+$(eval $(call DOXYGEN_DOCS,docs-appscan,AppScan,1.0,appscan,$(B)/docs-appscan))
 docs: docs-appdb docs-editor docs-apprun docs-appscan
 
 # manual for users, English and German (mkguide.py checks links and structure)
-$(O)/AppDb.guide: docs/guide/AppDb.en.md docs/guide/AppDb.de.md $(MKGUIDE)
+$(O)/AppDb.guide: docs/guide/AppDb.en.md docs/guide/AppDb.de.md $(MKGUIDE) Makefile
 	@mkdir -p $(@D)
-	python3 $(MKGUIDE) $@ "0.1 (25.12.2026)" docs/guide/AppDb.en.md docs/guide/AppDb.de.md
+	python3 $(MKGUIDE) $@ "1.0 (29.12.2026)" docs/guide/AppDb.en.md docs/guide/AppDb.de.md
 
 # the format of the desktop files, for developers
 # and the reference of the interface from its comments; the headers are together in
 # one drawer of the archive, so their paths are left out
-$(eval $(call DOXYGEN_GUIDE,guide-api,AppDb-API,0.1 (25.12.2026),include/appdb.h include/applist.h include/appdb_rexx.h,$(B)/AppDb-API.guide))
+$(eval $(call DOXYGEN_GUIDE,guide-api,AppDb-API,1.0 (29.12.2026),include/appdb.h include/applist.h include/appdb_rexx.h,$(B)/AppDb-API.guide))
 guide: guide-api $(O)/AppDb.guide $(B)/DesktopEntries.guide
 	@sed -i 's|include/||g' $(B)/AppDb-API.guide
-$(B)/DesktopEntries.guide: docs/DesktopEntries.md $(MKGUIDE)
+$(B)/DesktopEntries.guide: docs/DesktopEntries.md $(MKGUIDE) Makefile
 	@mkdir -p $(@D)
-	python3 $(MKGUIDE) $@ "0.1 (25.12.2026)" docs/DesktopEntries.md
+	python3 $(MKGUIDE) $@ "1.0 (29.12.2026)" docs/DesktopEntries.md
 
 # sample icons of every style (icons/<Style>/*.info) and icons/preview.png
 icons:

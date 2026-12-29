@@ -2,7 +2,7 @@ Short:        One list of programs for all launchers
 Author:       André Gewert <agewert@ubergeek.de>
 Uploader:     André Gewert <agewert@ubergeek.de>
 Type:         util/wb
-Version:      0.1
+Version:      1.0
 Architecture: m68k-amigaos >= 3.9.0
 Requires:     AmigaOS 3.2 (3.9 should work, but is not tested)
 Distribution: Aminet
@@ -14,8 +14,12 @@ look after one list instead of one per launcher. English and German.
 It is no package manager: Libraries, drivers and other parts of the system
 are not listed, and nothing is installed or removed.
 
- - One small text file per program, as defined by freedesktop.org and used
-   on Linux for many years
+AppDb is an implementation of the Desktop Entry Specification of
+freedesktop.org, which Linux desktops have used for many years, with a few
+differences for the Amiga (see DesktopEntries.guide in the drawer Developer):
+https://specifications.freedesktop.org/desktop-entry/latest/
+
+ - One small text file per program
  - AppDbEditor: edit the entries in a window, drop icons to add programs
  - AppRun: start any program from the Shell by its name, wherever it is
  - AppScan: finds known programs on your disks and enters them
@@ -34,7 +38,7 @@ https://github.com/andregewert/Amiga-BenchBar
 
 History
 -------
-0.1 (25.12.2026)
+1.0 (29.12.2026)
  - first release
 
 License
@@ -51,8 +55,12 @@ Starter. Deutsch und Englisch.
 Es ist kein Paketmanager: Bibliotheken, Treiber und andere Teile des Systems
 sind nicht verzeichnet, und es wird nichts installiert oder entfernt.
 
- - Je Programm eine kleine Textdatei nach dem Standard von freedesktop.org,
-   den Linux seit vielen Jahren benutzt
+AppDb ist eine Umsetzung der Desktop Entry Specification von freedesktop.org,
+die Linux-Desktops seit vielen Jahren benutzen, mit einigen Abweichungen für
+den Amiga (siehe DesktopEntries.guide in der Schublade Developer, englisch):
+https://specifications.freedesktop.org/desktop-entry/latest/
+
+ - Je Programm eine kleine Textdatei
  - AppDbEditor: Einträge in einem Fenster bearbeiten, neue durch Ablegen
    eines Icons
  - AppRun: startet jedes Programm in der Shell über seinen Namen, egal wo es
@@ -73,7 +81,7 @@ https://github.com/andregewert/Amiga-BenchBar
 
 Versionsgeschichte
 ------------------
-0.1 (25.12.2026)
+1.0 (29.12.2026)
  - erste Veröffentlichung
 
 Author / Autor

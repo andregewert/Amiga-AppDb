@@ -30,7 +30,7 @@
 #include "lookup.h"
 
 #define APPNAME      "AppRun"               /**< name of the program */
-#define VERSION_TEXT "0.1 (25.12.2026)"     /**< version for $VER */
+#define VERSION_TEXT "1.0 (29.12.2026)"     /**< version for $VER */
 /** The arguments. */
 #define TEMPLATE     "NAME,LIST/S,CATEGORY/K,FULL/S,RESCAN/S,NOSTART/S,REGISTER/K,REPLACE/S,UNREGISTER/K"
 #define EXEC_SIZE    512                    /**< longest command, the limit of AppDb */

@@ -36,7 +36,7 @@
 #include "scan.h"
 
 #define APPNAME      "AppDb"                /**< name of the program */
-#define VERSION_TEXT "0.1 (25.12.2026)"     /**< version for $VER */
+#define VERSION_TEXT "1.0 (29.12.2026)"     /**< version for $VER */
 #define MAX_CLIENTS  16                     /**< most subscriptions */
 #define SETTLE_TICKS 25                     /**< wait after a change, more may follow (1/50 s) */
 
