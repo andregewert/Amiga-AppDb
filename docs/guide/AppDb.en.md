@@ -25,6 +25,8 @@ AppDb is **no package manager** and no database of the installed software. It do
 - AppDb does not know which files and which version belong to a program, or what else it needs.
 - It does not install, update or remove anything. Deleting an entry does not delete the program, and a program without an entry may be installed all the same.
 
+The two go well together, though: A package manager can create entries for AppDb **in addition** to its own database, see [For package managers](#for-package-managers).
+
 ## Installation
 
 AmigaOS 3.2 is required. AppDb should also work with AmigaOS 3.9, but that is not tested; reports are welcome.
@@ -285,6 +287,16 @@ AppRun REGISTER Work:MyProgram/MyProgram CATEGORY Graphics
 ```
 
 An entry that exists is kept, because the user may have changed it. When your program is removed, delete its desktop file, too, for example with `AppRun UNREGISTER MyProgram`. All keys are listed in [Keys of desktop files](#keys-of-desktop-files).
+
+### For package managers
+
+A package manager knows what it has installed and where. It is a good idea if it creates entries for AppDb besides its own database, preferably as an option: Then every new program is in all menus at once. AppDb need not be installed for that, writing the desktop files is enough.
+
+- **When installing**, every program of the package that a user starts gets a desktop file. Packages with nothing but libraries or other parts of the system get none.
+- **When updating**, an existing file stays as it is, because the user may have changed it. It only has to be adapted if the program is in another place now.
+- **When removing**, it deletes the files it has created.
+
+This does not replace its own database: Versions, files and dependencies do not belong in desktop files.
 
 ### Using the list
 

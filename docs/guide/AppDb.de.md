@@ -25,6 +25,8 @@ AppDb ist **kein Paketmanager** und keine Datenbank der installierten Software. 
 - AppDb weiß nicht, welche Dateien und welche Version zu einem Programm gehören oder was es sonst noch braucht.
 - Es installiert, aktualisiert und entfernt nichts. Wer einen Eintrag löscht, löscht nicht das Programm, und ein Programm ohne Eintrag kann trotzdem installiert sein.
 
+Beides ergänzt sich aber gut: Ein Paketmanager kann **zusätzlich** zu seiner eigenen Datenbank Einträge für AppDb anlegen, siehe [Für Paketmanager](#für-paketmanager).
+
 ## Installation
 
 Voraussetzung ist AmigaOS 3.2. Mit AmigaOS 3.9 sollte AppDb auch laufen, getestet ist das nicht; über Berichte freue ich mich.
@@ -285,6 +287,16 @@ AppRun REGISTER Work:MyProgram/MyProgram CATEGORY Graphics
 ```
 
 Ein vorhandener Eintrag bleibt dabei erhalten, denn der Anwender kann ihn geändert haben. Wird Ihr Programm entfernt, löschen Sie auch seine Desktop-Datei, zum Beispiel mit `AppRun UNREGISTER MyProgram`. Alle Schlüssel stehen unter [Schlüssel der Desktop-Dateien](#schlüssel-der-desktop-dateien).
+
+### Für Paketmanager
+
+Ein Paketmanager weiß, was er wohin installiert hat. Es ist eine gute Idee, wenn er neben seiner eigenen Datenbank auch Einträge für AppDb anlegt, gern abschaltbar: Dann steht jedes neue Programm sofort in allen Menüs. AppDb muss dafür nicht installiert sein, es genügt, die Desktop-Dateien zu schreiben.
+
+- **Beim Installieren** bekommt jedes Programm des Pakets, das ein Anwender startet, eine Desktop-Datei. Pakete, die nur Bibliotheken oder andere Teile des Systems enthalten, bekommen keine.
+- **Beim Aktualisieren** bleibt eine vorhandene Datei, wie sie ist, denn der Anwender kann sie geändert haben. Nur wenn das Programm jetzt woanders liegt, muss sie angepasst werden.
+- **Beim Entfernen** löscht er die Dateien, die er angelegt hat.
+
+Die eigene Datenbank ersetzt das nicht: Versionen, Dateien und Abhängigkeiten gehören nicht in Desktop-Dateien.
 
 ### Die Liste benutzen
 

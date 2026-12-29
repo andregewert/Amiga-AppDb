@@ -25,6 +25,8 @@ Save this as `SYS:S/Applications/PicoPaint.desktop`, in ISO-8859-1. That is all.
 
 Only programs that a user starts, usually those that open a window. Libraries, datatypes, drivers, fonts and other parts of the system get none. The entries are no record of the installed software: They say nothing about versions, files or dependencies, and they do not replace the database of a package manager.
 
+A package manager is welcome to write desktop entries in addition to its database, preferably as an option: one for each program that a user starts. The [rules for writers](#rules-for-writers) apply to it as to an installer. When it removes a program, it deletes the entries it has written.
+
 ### Differences from freedesktop.org
 
 | Subject | freedesktop.org | AmigaOS |
