@@ -18,7 +18,7 @@
 #ifdef DEFINE_STRINGS
 static const char *const msg_builtin[MSG_COUNT] = {
     "OK",
-    "Database of installed applications",
+    "Directory of startable programs",
     "Cannot start \"%s\".\n%s\n%s",
     "AppDb is not running.",
     "cannot be read or is too large",

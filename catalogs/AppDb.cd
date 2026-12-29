@@ -7,7 +7,7 @@ MSG_OK (//)
 OK
 ;
 MSG_CX_DESCR (//)
-Database of installed applications
+Directory of startable programs
 ;
 ; name, program, reason
 MSG_ERR_LAUNCH (//)

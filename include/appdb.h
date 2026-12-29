@@ -1,6 +1,6 @@
 /**
  * @file appdb.h
- * @brief Interface of AppDb, the database of installed applications.
+ * @brief Interface of AppDb, the directory of applications that can be started.
  *
  * AppDb is a commodity that reads the desktop files of the applications
  * drawer and watches it. Programs compile appdb_client.c along and use the

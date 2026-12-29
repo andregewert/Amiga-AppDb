@@ -1,8 +1,8 @@
 # AppDb
 
-AppDb is a database of the installed programs under AmigaOS 3.2.
+AppDb is a directory of the programs you can start under AmigaOS 3.2: what they are called, how to start them and how they appear in menus.
 
-Every program that starts others needs a list of them: a start menu, a dock, a file manager. AppDb is the attempt to provide a **common** application database for these programs. The database consists of small text files, one per program. You can edit it yourself (with a graphical program, with Shell commands or in a text editor), and applications can create their own entries.
+Every program that starts others needs a list of them: a start menu, a dock, a file manager. AppDb is the attempt to provide a **common** directory for all these programs. It consists of small text files, one per program. You can edit it yourself (with a graphical program, with Shell commands or in a text editor), and applications can create their own entries.
 
 This is the manual. If you have just installed AppDb, begin with [First steps](#first-steps).
 
@@ -16,6 +16,14 @@ This is the manual. If you have just installed AppDb, begin with [First steps](#
 | AppScan | Shell command: searches drawers for known programs, see [AppScan](#appscan) |
 
 AppDb itself has no window and no menu. You see the list in the programs that use it, for example in BenchBar, a taskbar with a start menu (https://github.com/andregewert/Amiga-BenchBar). But with AppRun AppDb is useful on its own, too: It starts every program by its name, wherever it is.
+
+## What AppDb is not
+
+AppDb is **no package manager** and no database of the installed software. It does not replace a program like Hangar, and it is not meant to:
+
+- It only lists programs that a user starts. Libraries, datatypes, drivers, fonts and other parts of the system do not belong in it.
+- AppDb does not know which files and which version belong to a program, or what else it needs.
+- It does not install, update or remove anything. Deleting an entry does not delete the program, and a program without an entry may be installed all the same.
 
 ## Installation
 
@@ -280,7 +288,7 @@ An entry that exists is kept, because the user may have changed it. When your pr
 
 ### Using the list
 
-AppDb gives every program the sorted list of installed applications, with translated names, icons, categories and command lines. It starts them, with files if you like, and tells you when something has changed.
+AppDb gives every program the sorted list of the applications that can be started, with translated names, icons, categories and command lines. It starts them, with files if you like, and tells you when something has changed.
 
 Everything you need is in the drawer `Developer` of the archive. Your program compiles one more file, `appdb_client.c`, and calls a few functions:
 

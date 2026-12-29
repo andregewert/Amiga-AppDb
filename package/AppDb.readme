@@ -7,9 +7,12 @@ Architecture: m68k-amigaos >= 3.9.0
 Requires:     AmigaOS 3.2 (3.9 should work, but is not tested)
 Distribution: Aminet
 
-AppDb knows which programs are installed on your Amiga and tells every
+AppDb is a directory of the programs you can start on your Amiga, for every
 program that asks: start menus, docks, file managers, ARexx scripts. So you
 look after one list instead of one per launcher. English and German.
+
+It is no package manager: Libraries, drivers and other parts of the system
+are not listed, and nothing is installed or removed.
 
  - One small text file per program, as defined by freedesktop.org and used
    on Linux for many years
@@ -40,10 +43,13 @@ MIT License, see LICENSE.
 
 Deutsch
 -------
-AppDb weiß, welche Programme auf Ihrem Amiga installiert sind, und sagt es
-jedem Programm, das danach fragt: Startmenüs, Docks, Dateimanagern,
-ARexx-Skripten. So pflegen Sie eine Liste statt einer je Starter. Deutsch
-und Englisch.
+AppDb ist ein Verzeichnis der Programme, die Sie auf Ihrem Amiga starten
+können, für jedes Programm, das danach fragt: Startmenüs, Docks,
+Dateimanager, ARexx-Skripte. So pflegen Sie eine Liste statt einer je
+Starter. Deutsch und Englisch.
+
+Es ist kein Paketmanager: Bibliotheken, Treiber und andere Teile des Systems
+sind nicht verzeichnet, und es wird nichts installiert oder entfernt.
 
  - Je Programm eine kleine Textdatei nach dem Standard von freedesktop.org,
    den Linux seit vielen Jahren benutzt

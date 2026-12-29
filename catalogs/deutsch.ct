@@ -6,7 +6,7 @@ MSG_OK
 OK
 ;
 MSG_CX_DESCR
-Datenbank der installierten Programme
+Verzeichnis der startbaren Programme
 ;
 MSG_ERR_LAUNCH
 "%s" kann nicht gestartet werden.\n%s\n%s

@@ -1,6 +1,6 @@
 /**
  * @file main.c
- * @brief AppDb: commodity that knows the installed applications.
+ * @brief AppDb: commodity that knows the applications that can be started.
  *
  * Reads the desktop files of a drawer (SYS:S/Applications) at the start and
  * whenever dos.library reports a change of it, and answers the messages of

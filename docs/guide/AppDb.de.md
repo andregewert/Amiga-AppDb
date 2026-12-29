@@ -1,8 +1,8 @@
 # AppDb
 
-AppDb ist eine Datenbank der installierten Programme unter AmigaOS 3.2.
+AppDb ist ein Verzeichnis der startbaren Programme unter AmigaOS 3.2: wie sie heißen, wie man sie startet und wie sie in Menüs erscheinen.
 
-Jedes Programm, das andere startet, braucht eine Liste davon: ein Startmenü, ein Dock, ein Dateimanager. AppDb ist der Versuch, eine **einheitliche** Anwendungs-Datenbank für diese Programme bereitzustellen. Die Datenbank besteht aus kleinen Textdateien, eine je Programm. Sie können sie selbst bearbeiten (mit einem grafischen Programm, mit Shell-Befehlen oder im Texteditor), und Anwendungen können ihre eigenen Einträge anlegen.
+Jedes Programm, das andere startet, braucht eine Liste davon: ein Startmenü, ein Dock, ein Dateimanager. AppDb ist der Versuch, ein **einheitliches** Verzeichnis für alle diese Programme bereitzustellen. Es besteht aus kleinen Textdateien, eine je Programm. Sie können es selbst bearbeiten (mit einem grafischen Programm, mit Shell-Befehlen oder im Texteditor), und Anwendungen können ihre eigenen Einträge anlegen.
 
 Dies ist das Handbuch. Wer AppDb gerade installiert hat, beginnt mit [Erste Schritte](#erste-schritte).
 
@@ -16,6 +16,14 @@ Dies ist das Handbuch. Wer AppDb gerade installiert hat, beginnt mit [Erste Schr
 | AppScan | Shell-Befehl: durchsucht Schubladen nach bekannten Programmen, siehe [AppScan](#appscan) |
 
 AppDb selbst hat kein Fenster und kein Menü. Zu sehen ist die Liste in den Programmen, die es benutzen, zum Beispiel in BenchBar, einer Taskleiste mit Startmenü (https://github.com/andregewert/Amiga-BenchBar). Mit AppRun ist AppDb aber auch allein nützlich: Es startet jedes Programm über seinen Namen, egal wo es liegt.
+
+## Was AppDb nicht ist
+
+AppDb ist **kein Paketmanager** und keine Datenbank der installierten Software. Es ersetzt ein Programm wie Hangar nicht und will das auch nicht:
+
+- Verzeichnet sind nur Programme, die ein Anwender startet. Bibliotheken, Datatypes, Treiber, Schriften und andere Teile des Systems gehören nicht hinein.
+- AppDb weiß nicht, welche Dateien und welche Version zu einem Programm gehören oder was es sonst noch braucht.
+- Es installiert, aktualisiert und entfernt nichts. Wer einen Eintrag löscht, löscht nicht das Programm, und ein Programm ohne Eintrag kann trotzdem installiert sein.
 
 ## Installation
 
@@ -280,7 +288,7 @@ Ein vorhandener Eintrag bleibt dabei erhalten, denn der Anwender kann ihn geänd
 
 ### Die Liste benutzen
 
-AppDb gibt jedem Programm die sortierte Liste der installierten Anwendungen, mit übersetzten Namen, Icons, Kategorien und Befehlszeilen. Es startet sie, auf Wunsch mit Dateien, und meldet, wenn sich etwas geändert hat.
+AppDb gibt jedem Programm die sortierte Liste der startbaren Anwendungen, mit übersetzten Namen, Icons, Kategorien und Befehlszeilen. Es startet sie, auf Wunsch mit Dateien, und meldet, wenn sich etwas geändert hat.
 
 Alles Nötige liegt in der Schublade `Developer` des Archivs. Ihr Programm übersetzt eine weitere Datei mit, `appdb_client.c`, und ruft einige Funktionen auf:
 

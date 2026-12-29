@@ -1,4 +1,4 @@
-# AppDb - the database of the installed programs, with AppDbEditor, AppRun and AppScan
+# AppDb - the directory of the programs that can be started, with AppDbEditor, AppRun and AppScan
 # Cross build with bebbo's amiga-gcc (m68k-amigaos-gcc) and NDK 3.2.
 #
 # Needs nothing outside of this drawer but amiga-devkit. Another project that has AppDb

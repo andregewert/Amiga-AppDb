@@ -2,7 +2,7 @@
 
 *[English version](README.md)*
 
-AppDb weiß, welche Programme auf Ihrem Amiga installiert sind, und sagt es jedem Programm, das danach fragt. Für AmigaOS 3.2.
+AppDb ist ein Verzeichnis der Programme, die Sie auf Ihrem Amiga starten können, und gibt es jedem Programm, das danach fragt. Für AmigaOS 3.2.
 
 Jedes Dock, jedes Startmenü und jeder Starter auf dem Amiga hat seine eigene Liste von Programmen, und jede füllen Sie von Hand. Mit AppDb gibt es eine Liste für alle: eine Schublade mit einer kleinen Textdatei je Programm.
 
@@ -19,6 +19,8 @@ Categories=Graphics;
 Speichern Sie das als `SYS:S/Applications/PicoPaint.desktop`, und das Programm steht in jedem Menü, das AppDb benutzt, in der richtigen Kategorie und in der Sprache des Benutzers. Löschen Sie die Datei, und es ist wieder weg.
 
 Das haben wir nicht erfunden: Es ist die [Desktop Entry Specification](https://specifications.freedesktop.org/desktop-entry/latest/) von freedesktop.org, die Linux-Desktops seit vielen Jahren benutzen, mit [einigen Abweichungen](docs/DesktopEntries.md) (englisch) für den Amiga.
+
+AppDb ist kein Paketmanager: Es verzeichnet nur, was ein Anwender startet, also keine Bibliotheken, Treiber und anderen Teile des Systems, und es installiert oder entfernt nichts.
 
 ## Was dazugehört
 

@@ -1,6 +1,6 @@
 /**
  * @file applist.h
- * @brief The list of installed applications, as published by AppDb.
+ * @brief The list of applications that can be started, as published by AppDb.
  *
  * Plain C without Amiga headers. A list is one block of memory and never
  * changes: when something in the applications drawer changes, AppDb makes a

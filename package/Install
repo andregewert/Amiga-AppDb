@@ -38,8 +38,8 @@
 
 (welcome
     (select #l
-        "Welcome to the installation of AppDb, the database of the installed programs."
-        "Willkommen zur Installation von AppDb, der Datenbank der installierten Programme."))
+        "Welcome to the installation of AppDb, the directory of the programs you can start."
+        "Willkommen zur Installation von AppDb, dem Verzeichnis der startbaren Programme."))
 
 (if #untested
     (message

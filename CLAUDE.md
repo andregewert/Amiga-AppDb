@@ -1,6 +1,6 @@
 # AppDb – Hinweise für Claude
 
-Datenbank der installierten Programme für AmigaOS 3.2: ein Commodity, das `.desktop`-Dateien aus
+Verzeichnis der startbaren Programme für AmigaOS 3.2: ein Commodity, das `.desktop`-Dateien aus
 `SYS:S/Applications` liest und die fertige Liste an andere Programme gibt. Dazu `AppDbEditor`
 (ReAction), `AppRun` und `AppScan` (Shell). Cross-kompiliert mit bebbos amiga-gcc. Überblick in `README.de.md`.
 
@@ -61,6 +61,9 @@ Vor Änderungen am Editor `amiga-devkit/docs/ReAction-Styleguide.md` lesen.
   dividiert auf dem 68000 über die utility.library und öffnet sie im Startcode. Eine eigene Basis verdeckt
   das, und das Programm stürzt bei der ersten Multiplikation ab.
 - Alles, was ein Programm sucht (andere Programme, Kataloge, Listen), zuerst in seiner eigenen Schublade suchen.
+- AppDb verzeichnet, was ein Anwender startet, und wie es in Menüs erscheint. Es ist **kein** Paketmanager und keine Datenbank
+  der installierten Software (Vorgabe des Benutzers): in Texten nicht „installierte Programme“ schreiben, keine Einträge für
+  Systemkomponenten ohne sichtbares Programm, keine Felder für Versionen, Dateien oder Abhängigkeiten.
 - Kein sichtbarer Text fest im Code (Ausnahme: Beispiele): `catalogs/AppDb.cd`, `editor/catalogs/AppDbEditor.cd`,
   `shell/catalogs/AppRun.cd`, `appscan/catalogs/AppScan.cd`, dazu die `.ct`-Dateien; `messages.h` wird erzeugt.
   Die Kategorien (`MSG_CAT_...`) stehen im Editor in der Reihenfolge von `enum MainCategory`.

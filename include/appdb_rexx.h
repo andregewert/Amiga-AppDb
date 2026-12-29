@@ -1,6 +1,6 @@
 /**
  * @file appdb_rexx.h
- * @brief ARexx port of AppDb: list and start the installed applications, for
+ * @brief ARexx port of AppDb: list and start the applications, for
  *        scripts.
  *
  * The port is called APPDB. Commands (upper or lower case):
