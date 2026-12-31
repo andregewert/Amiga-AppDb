@@ -81,7 +81,9 @@
         (prompt (select #l
             "Should AppDb start automatically together with the Workbench? Many programs start it themselves when they need it, ARexx scripts do not. An icon in SYS:WBStartup is used for this."
             "Soll AppDb automatisch mit der Workbench starten? Viele Programme starten es selbst, wenn sie es brauchen, ARexx-Skripte nicht. Dazu kommt ein Icon nach SYS:WBStartup."))
-        (help @askbool-help)
+        (help (select #l
+            "Yes: AppDb gets an icon in SYS:WBStartup and starts with the Workbench.\n\nNo: AppDb is not started with the Workbench. Its icon in SYS:WBStartup is removed if there is one."
+            "Ja: AppDb bekommt ein Icon in SYS:WBStartup und startet mit der Workbench.\n\nNein: AppDb startet nicht mit der Workbench. Ein vorhandenes Icon in SYS:WBStartup wird entfernt."))
         (default 1)))
 
 (set #style
@@ -190,7 +192,9 @@
         (prompt (select #l
             "AppDb is installed. Should it look for known programs now and enter them? You choose the drawers. Entries that exist are kept."
             "AppDb ist installiert. Soll jetzt nach bekannten Programmen gesucht werden, um sie einzutragen? Sie wählen die Schubladen aus. Vorhandene Einträge bleiben erhalten."))
-        (help @askbool-help)
+        (help (select #l
+            "Yes: you choose a drawer or disk, and the programs found in it are entered. This can be repeated for further drawers.\n\nNo: nothing is searched. You can do it later in a Shell with AppScan and the name of a drawer."
+            "Ja: Sie wählen eine Schublade oder ein Laufwerk, und die dort gefundenen Programme werden eingetragen. Das lässt sich für weitere Schubladen wiederholen.\n\nNein: Es wird nichts gesucht. Später geht das in einer Shell mit AppScan und dem Namen einer Schublade."))
         (default 1)))
 (set #drawer (if (exists "Work:" (noreq)) "Work:" "SYS:"))
 (while #more
@@ -213,7 +217,9 @@
                 (prompt (select #l
                     "Should another drawer be searched?"
                     "Soll noch eine Schublade durchsucht werden?"))
-                (help @askbool-help)
+                (help (select #l
+                    "Yes: you choose the next drawer or disk.\n\nNo: the search is finished."
+                    "Ja: Sie wählen die nächste Schublade oder das nächste Laufwerk.\n\nNein: Die Suche ist beendet."))
                 (default 0)))))
 
 (exit
